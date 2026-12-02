@@ -177,6 +177,8 @@ dependencies {
 
     // Media3 & decoders
     implementation(libs.bundles.media3)
+    // Motor único de video: LibVLC (reemplaza ExoPlayer en reproducción)
+    implementation(libs.libvlc)
     implementation(libs.bundles.subtitles)
     implementation(libs.mediarouter)
     // HTTP/3 (QUIC) — media3-datasource-cronet:1.11.1 API surface:

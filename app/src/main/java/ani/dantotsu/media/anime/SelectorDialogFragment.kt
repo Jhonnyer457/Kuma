@@ -1,5 +1,6 @@
 package ani.dantotsu.media.anime
 
+import ani.dantotsu.media.player.VlcPlayerActivity
 import android.annotation.SuppressLint
 import android.app.Dialog
 import android.content.ActivityNotFoundException
@@ -799,7 +800,7 @@ class SelectorDialogFragment : BottomSheetDialogFragment() {
                 prepareTorrentBuffer(torrentManager, torrentHash, url, video, index)
 
                 if (launch == true) {
-                    Intent(activity, ExoplayerView::class.java).apply {
+                    Intent(activity, VlcPlayerActivity::class.java).apply {
                         ExoplayerView.media = media
                         ExoplayerView.initialized = true
                         startActivity(this)
@@ -871,7 +872,7 @@ class SelectorDialogFragment : BottomSheetDialogFragment() {
         dismissAllowingStateLoss()
         if (launch == true) {
             stopAddingToList()
-            val intent = Intent(activity, ExoplayerView::class.java)
+            val intent = Intent(activity, VlcPlayerActivity::class.java)
             ExoplayerView.media = media
             ExoplayerView.initialized = true
             startActivity(intent)

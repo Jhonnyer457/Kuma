@@ -7,13 +7,17 @@ interface Type {
 enum class MediaType : Type {
     ANIME,
     MANGA,
-    NOVEL;
+    NOVEL,
+    MOVIE,
+    SERIES;
 
     override fun asText(): String {
         return when (this) {
             ANIME -> "Anime"
             MANGA -> "Manga"
             NOVEL -> "Novel"
+            MOVIE -> "Movie"
+            SERIES -> "Series"
         }
     }
 
@@ -23,9 +27,9 @@ enum class MediaType : Type {
                 "Anime" -> ANIME
                 "Manga" -> MANGA
                 "Novel" -> NOVEL
-                else -> {
-                    null
-                }
+                "Movie", "Movies", "Películas", "Peliculas" -> MOVIE
+                "Series", "TV", "Serie" -> SERIES
+                else -> null
             }
         }
     }
@@ -47,9 +51,7 @@ enum class AddonType : Type {
             return when (string) {
                 "Torrent" -> TORRENT
                 "Download" -> DOWNLOAD
-                else -> {
-                    null
-                }
+                else -> null
             }
         }
     }

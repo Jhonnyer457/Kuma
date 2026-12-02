@@ -68,7 +68,7 @@ class DownloadsManager(private val context: Context) {
      */
     fun rebuildIndexFromDisk(): Int {
         var added = 0
-        for (type in listOf(MediaType.ANIME, MediaType.MANGA, MediaType.NOVEL)) {
+        for (type in listOf(MediaType.ANIME, MediaType.MANGA, MediaType.MOVIE, MediaType.SERIES, MediaType.NOVEL)) {
             val directory = getBaseDirectory(context, type) ?: continue
             if (!directory.exists() || !directory.isDirectory) continue
 
@@ -159,11 +159,15 @@ class DownloadsManager(private val context: Context) {
             MediaType.MANGA -> {
                 downloadsList.removeAll { it.titleName == title && it.type == MediaType.MANGA }
             }
-
             MediaType.ANIME -> {
                 downloadsList.removeAll { it.titleName == title && it.type == MediaType.ANIME }
             }
-
+            MediaType.MOVIE -> {
+                downloadsList.removeAll { it.titleName == title && it.type == MediaType.MOVIE }
+            }
+            MediaType.SERIES -> {
+                downloadsList.removeAll { it.titleName == title && it.type == MediaType.SERIES }
+            }
             MediaType.NOVEL -> {
                 downloadsList.removeAll { it.titleName == title && it.type == MediaType.NOVEL }
             }
@@ -174,6 +178,8 @@ class DownloadsManager(private val context: Context) {
     private fun cleanDownloads() {
         cleanDownload(MediaType.MANGA)
         cleanDownload(MediaType.ANIME)
+        cleanDownload(MediaType.MOVIE)
+        cleanDownload(MediaType.SERIES)
         cleanDownload(MediaType.NOVEL)
     }
 
@@ -183,6 +189,7 @@ class DownloadsManager(private val context: Context) {
         val downloadsSubLists = when (type) {
             MediaType.MANGA -> mangaDownloadedTypes
             MediaType.ANIME -> animeDownloadedTypes
+            MediaType.MOVIE, MediaType.SERIES -> downloadsList.filter { it.type == type }
             else -> novelDownloadedTypes
         }
         if (directory?.exists() == true && directory.isDirectory) {
@@ -326,6 +333,8 @@ class DownloadsManager(private val context: Context) {
         private const val BASE_LOCATION = "Kuma"
         private const val MANGA_SUB_LOCATION = "Manga"
         private const val ANIME_SUB_LOCATION = "Anime"
+        private const val MOVIE_SUB_LOCATION = "Movies"
+        private const val SERIES_SUB_LOCATION = "Series"
         private const val NOVEL_SUB_LOCATION = "Novel"
 
 
@@ -345,11 +354,15 @@ class DownloadsManager(private val context: Context) {
                 MediaType.MANGA -> {
                     base.findOrCreateFolder(MANGA_SUB_LOCATION, false)
                 }
-
                 MediaType.ANIME -> {
                     base.findOrCreateFolder(ANIME_SUB_LOCATION, false)
                 }
-
+                MediaType.MOVIE -> {
+                    base.findOrCreateFolder(MOVIE_SUB_LOCATION, false)
+                }
+                MediaType.SERIES -> {
+                    base.findOrCreateFolder(SERIES_SUB_LOCATION, false)
+                }
                 else -> {
                     base.findOrCreateFolder(NOVEL_SUB_LOCATION, false)
                 }

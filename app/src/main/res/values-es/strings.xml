@@ -1327,4 +1327,9 @@
     <string name="tmdb_player_error">Error de reproducción: %1$s</string>
     <string name="tmdb_open_stream_error_short">Sin URL de stream</string>
 
+
+    <string name="vlc_no_source">No hay nada que reproducir</string>
+    <string name="vlc_init_error">No se pudo iniciar el reproductor: %1$s</string>
+    <string name="vlc_playback_error">Error de reproducción</string>
+
 </resources>

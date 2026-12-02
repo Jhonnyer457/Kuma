@@ -14,6 +14,7 @@ import ani.dantotsu.R
 import ani.dantotsu.addons.stremio.StremioStreamResolver
 import ani.dantotsu.connections.tmdb.Tmdb
 import ani.dantotsu.initActivity
+import ani.dantotsu.media.player.VlcPlayerActivity
 import ani.dantotsu.snackString
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -136,14 +137,14 @@ class TmdbDetailActivity : AppCompatActivity() {
             } else {
                 streamsList.adapter = TmdbStreamsAdapter(streams) { stream ->
                     try {
-                        val intent = Intent(this@TmdbDetailActivity, TmdbPlayerActivity::class.java).apply {
-                            putExtra(TmdbPlayerActivity.EXTRA_URL, stream.url)
+                        val intent = Intent(this@TmdbDetailActivity, VlcPlayerActivity::class.java).apply {
+                            putExtra(VlcPlayerActivity.EXTRA_URL, stream.url)
                             putExtra(
-                                TmdbPlayerActivity.EXTRA_TITLE,
+                                VlcPlayerActivity.EXTRA_TITLE,
                                 stream.name.ifBlank { stream.title }.ifBlank { item?.title.orEmpty() }
                             )
                             putExtra(
-                                TmdbPlayerActivity.EXTRA_HEADERS,
+                                VlcPlayerActivity.EXTRA_HEADERS,
                                 HashMap(stream.headers)
                             )
                         }

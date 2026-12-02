@@ -1507,4 +1507,9 @@ Non quae tempore quo provident laudantium qui illo dolor vel quia dolor et exerc
     <string name="tmdb_player_error">Playback error: %1$s</string>
     <string name="tmdb_open_stream_error_short">No stream URL</string>
 
+
+    <string name="vlc_no_source">Nothing to play</string>
+    <string name="vlc_init_error">Could not start player: %1$s</string>
+    <string name="vlc_playback_error">Playback error</string>
+
 </resources>
