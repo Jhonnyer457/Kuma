@@ -22,9 +22,12 @@ import androidx.core.view.WindowInsetsControllerCompat
 import ani.dantotsu.R
 import ani.dantotsu.connections.anilist.Anilist
 import ani.dantotsu.connections.updateProgress
+import ani.dantotsu.download.DownloadsManager
+import androidx.core.view.ViewCompat
 import ani.dantotsu.media.Media
 import ani.dantotsu.media.MediaDetailsViewModel
 import ani.dantotsu.media.MediaNameAdapter
+import ani.dantotsu.media.MediaType
 import ani.dantotsu.media.anime.Episode
 import ani.dantotsu.media.anime.getEpisode
 import ani.dantotsu.media.anime.getEpisodeKey
@@ -112,6 +115,7 @@ class VlcPlayerActivity : AppCompatActivity(), MediaPlayer.EventListener {
     private var softwareDecoding = false
     private var softwareRetried = false
     private var voutCount = 0
+    private var refererRetried = false
 
     private var speedIndex = 0
     private var resizeMode = 0
@@ -127,7 +131,10 @@ class VlcPlayerActivity : AppCompatActivity(), MediaPlayer.EventListener {
     private val hideControls = Runnable {
         controls.visibility = View.GONE
         controlsVisible = false
+        hideSystemBars()
     }
+
+    private val rehideBars = Runnable { hideSystemBars() }
 
     /** Guarda posición y revisa el progreso cada 5 s mientras se reproduce. */
     private val progressTick = object : Runnable {
@@ -216,6 +223,14 @@ class VlcPlayerActivity : AppCompatActivity(), MediaPlayer.EventListener {
         })
 
         hideSystemBars()
+        // Si las barras aparecen (gesto o dialogo), se vuelven a ocultar solas a los 2,5 s
+        ViewCompat.setOnApplyWindowInsetsListener(window.decorView) { v, insets ->
+            handler.removeCallbacks(rehideBars)
+            if (insets.isVisible(WindowInsetsCompat.Type.systemBars())) {
+                handler.postDelayed(rehideBars, 2500)
+            }
+            ViewCompat.onApplyWindowInsets(v, insets)
+        }
 
         val streamUrl = intent.getStringExtra(EXTRA_URL)
         if (!streamUrl.isNullOrBlank()) {
@@ -373,7 +388,10 @@ class VlcPlayerActivity : AppCompatActivity(), MediaPlayer.EventListener {
         extractor = ext
         video = vid
         val file = vid?.file
-        val url = file?.url
+        var url = file?.url
+        if (url.isNullOrBlank() && ext?.server?.offline == true) {
+            url = findDownloadedVideoUri(ext.server.extraData)
+        }
         if (url.isNullOrBlank()) {
             snackString(R.string.vlc_no_source, this)
             if (mediaPlayer == null) finish()
@@ -385,7 +403,31 @@ class VlcPlayerActivity : AppCompatActivity(), MediaPlayer.EventListener {
         ext?.server?.embed?.headers?.forEach { (k, v) ->
             if (k !in headers) headers[k] = v
         }
+        refererRetried = false
+        softwareRetried = false
         startPlayback(url, headers, resumeMs, ext?.subtitles ?: emptyList())
+    }
+
+    /** Busca el archivo de video descargado del episodio (carpeta Kuma/Anime/<titulo>/<episodio>). */
+    private fun findDownloadedVideoUri(extra: Map<String, String>?): String? {
+        val title = extra?.get("title") ?: return null
+        val epName = extra["episode"] ?: return null
+        return try {
+            val dir = DownloadsManager.findSubDirectory(this, MediaType.ANIME, title, epName)
+                ?: DownloadsManager.getSubDirectory(this, MediaType.ANIME, false, title, epName)
+            val videoExt = setOf("mp4", "mkv", "webm", "avi", "mov", "ts", "m4v", "flv")
+            val files = dir?.listFiles()?.filter { f ->
+                val n = f.name?.lowercase(Locale.ROOT) ?: return@filter false
+                f.isFile && !n.contains("subtitle") &&
+                    (f.type?.startsWith("video/") == true || n.substringAfterLast('.', "") in videoExt)
+            }.orEmpty()
+            val chosen = files.maxByOrNull { it.length() }
+            Logger.log("VlcPlayer: descarga '$title' / '$epName' -> ${chosen?.uri}")
+            chosen?.uri?.toString()
+        } catch (e: Exception) {
+            Logger.log("VlcPlayer: error buscando descarga: $e")
+            null
+        }
     }
 
     private fun recordAnimeContinuation(selEp: String) {
@@ -661,6 +703,29 @@ class VlcPlayerActivity : AppCompatActivity(), MediaPlayer.EventListener {
         }
     }
 
+    /** Algunos servidores (p. ej. mp4upload) rechazan el video sin Referer: reintenta con el del dominio. */
+    private fun retryWithReferer(): Boolean {
+        if (refererRetried || currentVideoUrl.isBlank()) return false
+        if (currentHeaders.keys.any { it.equals("Referer", true) }) return false
+        val host = Uri.parse(currentVideoUrl).host ?: return false
+        val root = host.split('.').takeLast(2).joinToString(".")
+        val referer = if (root == "mp4upload.com") "https://www.mp4upload.com/" else "https://$root/"
+        refererRetried = true
+        val pos = mediaPlayer?.time ?: 0L
+        Logger.log("VlcPlayer: reintentando con Referer=$referer")
+        startPlayback(currentVideoUrl, currentHeaders + ("Referer" to referer), pos, pendingSubtitles)
+        return true
+    }
+
+    /** Pantalla negra tras adelantar: si la imagen no vuelve en 3 s, cambia a decodificacion por software. */
+    private val voutRecheck = Runnable {
+        val mp = mediaPlayer ?: return@Runnable
+        if (voutCount == 0 && mp.isPlaying && mp.videoTrack >= 0 && !ended) {
+            Logger.log("VlcPlayer: sin imagen tras mover la posicion, usando software")
+            retryWithSoftware()
+        }
+    }
+
     private fun retryWithSoftware(): Boolean {
         if (softwareRetried || currentVideoUrl.isBlank()) return false
         softwareRetried = true
@@ -696,10 +761,13 @@ class VlcPlayerActivity : AppCompatActivity(), MediaPlayer.EventListener {
             MediaPlayer.Event.Vout -> {
                 voutCount = event.voutCount
                 Logger.log("VlcPlayer: Vout=$voutCount")
+                handler.removeCallbacks(voutRecheck)
+                if (voutCount == 0) handler.postDelayed(voutRecheck, 3000)
             }
 
             MediaPlayer.Event.EncounteredError -> {
                 Logger.log("VlcPlayer: EncounteredError url=$currentVideoUrl software=$softwareDecoding")
+                if (retryWithReferer()) return
                 if (retryWithSoftware()) return
                 progress.visibility = View.GONE
                 errorView.visibility = View.VISIBLE
@@ -898,15 +966,28 @@ class VlcPlayerActivity : AppCompatActivity(), MediaPlayer.EventListener {
         else String.format(Locale.US, "%02d:%02d", m, s)
     }
 
+    @Suppress("DEPRECATION")
     private fun hideSystemBars() {
         WindowInsetsControllerCompat(window, window.decorView).let { c ->
             c.hide(WindowInsetsCompat.Type.systemBars())
             c.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
         }
+        // Respaldo para Android 10 con navegacion de 3 botones
+        window.decorView.systemUiVisibility = (View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                or View.SYSTEM_UI_FLAG_FULLSCREEN
+                or View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN)
         requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
     }
 
     // ------------------------------------------------------------ Ciclo de vida
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) hideSystemBars()
+    }
 
     override fun onStart() {
         super.onStart()

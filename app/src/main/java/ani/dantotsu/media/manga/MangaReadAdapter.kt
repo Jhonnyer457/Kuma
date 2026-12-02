@@ -299,7 +299,8 @@ class MangaReadAdapter(
             }
             if (mangaReadSources.names.isNotEmpty() && source in 0 until mangaReadSources.names.size) {
                 val sourceAHH = mangaReadSources[source] as? DynamicMangaParser
-                val sourceHttp = sourceAHH?.extension?.sources?.firstOrNull() as? HttpSource
+                val sourceHttp = (sourceAHH?.extension?.sources?.getOrNull(sourceAHH.sourceLanguage)
+                    ?: sourceAHH?.extension?.sources?.firstOrNull()) as? HttpSource
                 val url = sourceHttp?.baseUrl
                 url?.let {
                     state.refresh = true

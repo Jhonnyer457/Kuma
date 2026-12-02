@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.5.2] - 2026-12-02 (entrega 009) — Descargas, cookies de Cloudflare, servidores y barras del reproductor
+
+### Añadido
+- Reproduccion de videos descargados (se busca el archivo en la carpeta Kuma del episodio)
+- Reintento automatico con Referer del dominio cuando un servidor (p. ej. mp4upload) rechaza el video
+- Si la imagen no vuelve tras adelantar, el reproductor cambia a decodificacion por software
+
+### Cambiado
+- Las barras del sistema se ocultan al empezar, al ocultarse los controles y 2,5 s despues de aparecer
+
+### Corregido
+- Cookies: el boton abria el sitio de otra extension (singleTask ignoraba la nueva URL) y usaba la primera fuente en vez de la seleccionada
+- Cookies: el User-Agent de la extension no se aplicaba (las cabeceras llegaban en minusculas), asi que cf_clearance no era valida
+- Barra de estado y de navegacion que no se ocultaban del todo en el reproductor
+
 ## [0.5.1] - 2026-12-02 (entrega 008) — Arreglo pantalla negra del reproductor y sesion de AniList
 
 ### Añadido

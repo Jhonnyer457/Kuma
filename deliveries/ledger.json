@@ -78,5 +78,15 @@
     "sha256": "570a5ce7ef424ed69ba81606429a25051ac2556746b66fcf87ab54d8be1c38a2",
     "fecha": "2026-12-02 02:27 UTC",
     "archivo": "deliveries/processed/entrega-008.zip"
+  },
+  {
+    "entrega": 9,
+    "version": "0.5.2",
+    "tag": "v0.5.2",
+    "tipo": "incremental",
+    "titulo": "Descargas, cookies de Cloudflare, servidores y barras del reproductor",
+    "sha256": "6139f8c9a81fda026bc5aa58a55424de0679c40d4122ab5e33d2161c3ec390ba",
+    "fecha": "2026-12-02 03:34 UTC",
+    "archivo": "deliveries/processed/entrega-009.zip"
   }
 ]

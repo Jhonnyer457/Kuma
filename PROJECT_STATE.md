@@ -1,9 +1,9 @@
 # Estado del proyecto
 
 <!-- AUTO:START -->
-- Última entrega: 008 — Arreglo pantalla negra del reproductor y sesion de AniList
-- Última versión: 0.5.1 (`v0.5.1`)
-- Integrada: 2026-12-02 02:27 UTC
+- Última entrega: 009 — Descargas, cookies de Cloudflare, servidores y barras del reproductor
+- Última versión: 0.5.2 (`v0.5.2`)
+- Integrada: 2026-12-02 03:34 UTC
 <!-- AUTO:END -->
 
 ## Terminado

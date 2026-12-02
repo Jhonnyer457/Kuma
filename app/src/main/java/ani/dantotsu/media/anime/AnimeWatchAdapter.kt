@@ -447,7 +447,8 @@ class AnimeWatchAdapter(
                 if (watchSources.names.isNotEmpty() && source in 0 until watchSources.names.size) {
                     val sourceAHH = watchSources[source] as? DynamicAnimeParser
                     val sourceHttp =
-                        sourceAHH?.extension?.sources?.firstOrNull() as? AnimeHttpSource
+                        (sourceAHH?.extension?.sources?.getOrNull(sourceAHH.sourceLanguage)
+                            ?: sourceAHH?.extension?.sources?.firstOrNull()) as? AnimeHttpSource
                     val url = sourceHttp?.baseUrl
                     url?.let {
                         onRefreshNeeded()
