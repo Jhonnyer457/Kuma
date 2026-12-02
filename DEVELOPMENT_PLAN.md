@@ -8,5 +8,7 @@
 | 004 | Corrección R8/ML Kit en `proguard-rules.pro` | Hecha por el usuario (v0.2.2) |
 | 005 | Limpieza de identidad: carpetas/copias `Kuma`, textos, donaciones ocultas | Hecha y probada |
 | 006 | Traducción al español de los textos de recursos (`values-es`) | Entregada, pendiente de probar |
-| 007 | Traducción de los mensajes escritos en el código (avisos y errores) | Pendiente |
-| 008+ | Funciones nuevas | Por definir con el prompt definitivo |
+| 007 | Funciones nuevas, Parte 1: clave de TMDB en Cuentas + addons Stremio/Nuvio en Extensiones + copia de seguridad | Entregada, pendiente de compilar/probar |
+| 008 | Funciones nuevas, Parte 2: botones Películas y Series (TMDB) + streams desde addons | Pendiente |
+| 009 | Funciones nuevas, Parte 3: LibVLC como motor único + categorías en Descargas/Sin conexión | Pendiente |
+| 010 | Traducción de los mensajes escritos en el código (avisos y errores) | Pendiente |

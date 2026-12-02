@@ -21,5 +21,11 @@ Dantotsu (Kotlin, Gradle KTS, AGP 9.5.1, Gradle 9.9.0, JDK 21, módulo único `:
 - Los workflows (`.github/workflows/`) se editan a mano: el token de Actions no puede modificarlos. Las entregas ZIP los rechazan.
 - Scripts de CI en `ci/` (no `scripts/`, que está en `.gitignore`).
 
+## TMDB y addons Stremio/Nuvio (entrega 007)
+- `connections/tmdb/Tmdb.kt`: credencial en `PrefName.TmdbApiKey` (categoría **Protected**, cifrada en la copia con contraseña). Acepta clave v3 o token v4 (`eyJ…`, se envía como Bearer). Se valida contra `/3/configuration`.
+- `addons/stremio/StremioAddon.kt`: addons como JSON en `PrefName.StremioAddons` (categoría **General**, viaja con los repos de extensiones). Acepta `manifest.json`, URL base y `stremio://`; valida `id`, `name` y `resources`.
+- La copia de seguridad no necesita código extra: exporta por categoría (`Location`). Para restaurar la clave de TMDB hay que marcar **Protected** al hacer la copia; los addons van en **General**.
+- UI: fila de TMDB en `activity_settings_accounts.xml` (visible aunque no haya sesión de AniList) y entrada «Addons de Stremio / Nuvio» en `SettingsExtensionsActivity`, separada de los repos de Aniyomi.
+
 ## Formato de entrega
 `MANIFEST.json` + `files/…` (+ `LEEME_ENTREGA.md`). Registro de entregas procesadas: `deliveries/ledger.json`.

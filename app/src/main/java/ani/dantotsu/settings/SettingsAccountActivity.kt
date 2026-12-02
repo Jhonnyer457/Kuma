@@ -17,6 +17,8 @@ import ani.dantotsu.R
 import ani.dantotsu.connections.anilist.Anilist
 import ani.dantotsu.connections.discord.Discord
 import ani.dantotsu.connections.mal.MAL
+import ani.dantotsu.connections.tmdb.Tmdb
+import ani.dantotsu.connections.tmdb.showTmdbKeyDialog
 import ani.dantotsu.databinding.ActivitySettingsAccountsBinding
 import ani.dantotsu.initActivity
 import ani.dantotsu.loadImage
@@ -69,6 +71,7 @@ class SettingsAccountActivity : AppCompatActivity() {
             }
 
             setupAccountConnections(context)
+            setupTmdb()
         }
         val highlightKey = intent.getStringExtra(ani.dantotsu.settings.search.SettingsSearchAdapter.EXTRA_HIGHLIGHT_KEY)
         binding.settingsRecyclerView.adapter = SettingsAdapter(
@@ -119,6 +122,18 @@ class SettingsAccountActivity : AppCompatActivity() {
 
     fun reload() {
         snackString(getString(R.string.restart_app_extra))
+    }
+
+    private fun setupTmdb() {
+        fun refresh() {
+            binding.settingsTmdbStatus.setText(
+                if (Tmdb.isConfigured) R.string.tmdb_configured else R.string.tmdb_not_configured
+            )
+        }
+        refresh()
+        binding.settingsTmdbContainer.setOnClickListener {
+            showTmdbKeyDialog(this) { refresh() }
+        }
     }
     private fun setupAccountConnections(context: Context) {
         binding.apply {

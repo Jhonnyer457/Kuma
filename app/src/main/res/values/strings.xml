@@ -1459,4 +1459,29 @@ Non quae tempore quo provident laudantium qui illo dolor vel quia dolor et exerc
     <string name="change_download_directory_confirm">Are you sure you want to change the download directory? Existing downloads will remain in the old directory.</string>
     <string name="purge_downloads">Purge All Downloads</string>
     <string name="purge_downloads_desc">Delete all downloaded anime, manga, and novel files to free up storage</string>
+
+    <!-- TMDB y addons de Stremio / Nuvio -->
+    <string name="tmdb_api_key">TMDB API key</string>
+    <string name="tmdb_api_key_desc">Required for Movies and Series catalogs</string>
+    <string name="tmdb_api_key_help">Paste your TMDB v3 API key or your v4 read access token (themoviedb.org → Settings → API).</string>
+    <string name="tmdb_not_configured">Not configured</string>
+    <string name="tmdb_configured">Configured</string>
+    <string name="tmdb_save">Save</string>
+    <string name="tmdb_checking">Checking key…</string>
+    <string name="tmdb_key_empty">Paste a key first</string>
+    <string name="tmdb_key_saved">TMDB key saved</string>
+    <string name="tmdb_key_saved_unverified">Key saved, but it could not be verified (%1$s)</string>
+    <string name="tmdb_key_rejected">TMDB rejected this key</string>
+    <string name="tmdb_key_removed">TMDB key removed</string>
+    <string name="stremio_addons">Stremio / Nuvio addons</string>
+    <string name="stremio_addons_desc">Add addon links (manifest.json) used to find streams for Movies and Series</string>
+    <string name="stremio_addons_count">%1$d addon(s), %2$d enabled</string>
+    <string name="stremio_addons_empty">No addons yet. Paste a manifest.json link below.</string>
+    <string name="stremio_addon_hint">https://…/manifest.json or stremio://…</string>
+    <string name="stremio_addon_add">Add addon</string>
+    <string name="stremio_addon_added">Added %1$s</string>
+    <string name="stremio_addon_invalid_url">That is not a valid addon link</string>
+    <string name="stremio_addon_duplicate">That addon is already added</string>
+    <string name="stremio_addon_invalid_manifest">The link did not return a valid Stremio manifest</string>
+    <string name="stremio_addon_unreachable">Could not reach the addon (%1$s)</string>
 </resources>

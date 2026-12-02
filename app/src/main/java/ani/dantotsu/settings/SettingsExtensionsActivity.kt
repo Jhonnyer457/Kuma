@@ -11,6 +11,8 @@ import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
 import androidx.recyclerview.widget.LinearLayoutManager
 import ani.dantotsu.R
+import ani.dantotsu.addons.stremio.StremioAddonManager
+import ani.dantotsu.addons.stremio.showStremioAddonsDialog
 import ani.dantotsu.copyToClipboard
 import ani.dantotsu.databinding.ActivitySettingsExtensionsBinding
 import ani.dantotsu.databinding.DialogUserAgentBinding
@@ -32,6 +34,20 @@ import uy.kohesive.injekt.api.get
 class SettingsExtensionsActivity : AppCompatActivity() {
     private lateinit var binding: ActivitySettingsExtensionsBinding
     private val extensionInstaller = Injekt.get<BasePreferences>().extensionInstaller()
+
+    private fun setAddonSummary(container: ViewGroup) {
+        container.removeAllViews()
+        val addons = StremioAddonManager.getAll()
+        if (addons.isNotEmpty()) {
+            val view = ItemRepositoryBinding.inflate(
+                LayoutInflater.from(container.context), container, true
+            )
+            view.repositoryItem.text = getString(
+                R.string.stremio_addons_count, addons.size, addons.count { it.enabled }
+            )
+        }
+        container.isVisible = container.childCount > 0
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -155,6 +171,20 @@ class SettingsExtensionsActivity : AppCompatActivity() {
                         },
                         attach = {
                             setExtensionOutput(it.attachView, MediaType.NOVEL)
+                        }
+                    ),
+                    Settings(
+                        type = 1,
+                        name = getString(R.string.stremio_addons),
+                        desc = getString(R.string.stremio_addons_desc),
+                        icon = R.drawable.ic_extension,
+                        onClick = {
+                            showStremioAddonsDialog(this@SettingsExtensionsActivity) {
+                                setAddonSummary(it.attachView)
+                            }
+                        },
+                        attach = {
+                            setAddonSummary(it.attachView)
                         }
                     ),
                     Settings(

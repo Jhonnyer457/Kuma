@@ -1279,4 +1279,29 @@
         <item>Paginado continuo</item>
         <item>Continuo</item>
     </string-array>
+
+    <!-- TMDB y addons de Stremio / Nuvio -->
+    <string name="tmdb_api_key">API de TMDB</string>
+    <string name="tmdb_api_key_desc">Necesaria para los catálogos de Películas y Series</string>
+    <string name="tmdb_api_key_help">Pega tu clave API v3 de TMDB o tu token de acceso de lectura v4 (themoviedb.org → Ajustes → API).</string>
+    <string name="tmdb_not_configured">Sin configurar</string>
+    <string name="tmdb_configured">Configurada</string>
+    <string name="tmdb_save">Guardar</string>
+    <string name="tmdb_checking">Comprobando clave…</string>
+    <string name="tmdb_key_empty">Pega primero una clave</string>
+    <string name="tmdb_key_saved">Clave de TMDB guardada</string>
+    <string name="tmdb_key_saved_unverified">Clave guardada, pero no se pudo verificar (%1$s)</string>
+    <string name="tmdb_key_rejected">TMDB rechazó esta clave</string>
+    <string name="tmdb_key_removed">Clave de TMDB eliminada</string>
+    <string name="stremio_addons">Addons de Stremio / Nuvio</string>
+    <string name="stremio_addons_desc">Añade enlaces de addons (manifest.json) para buscar streams de Películas y Series</string>
+    <string name="stremio_addons_count">%1$d addon(s), %2$d activado(s)</string>
+    <string name="stremio_addons_empty">Aún no hay addons. Pega abajo un enlace manifest.json.</string>
+    <string name="stremio_addon_hint">https://…/manifest.json o stremio://…</string>
+    <string name="stremio_addon_add">Añadir addon</string>
+    <string name="stremio_addon_added">Añadido: %1$s</string>
+    <string name="stremio_addon_invalid_url">Ese enlace de addon no es válido</string>
+    <string name="stremio_addon_duplicate">Ese addon ya está añadido</string>
+    <string name="stremio_addon_invalid_manifest">El enlace no devolvió un manifiesto de Stremio válido</string>
+    <string name="stremio_addon_unreachable">No se pudo conectar con el addon (%1$s)</string>
 </resources>
