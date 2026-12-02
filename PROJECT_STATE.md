@@ -1,9 +1,9 @@
 # Estado del proyecto
 
 <!-- AUTO:START -->
-- Última entrega: 007 — LibVLC como unico motor de video
-- Última versión: 0.5.0 (`v0.5.0`)
-- Integrada: 2026-12-02 01:46 UTC
+- Última entrega: 008 — Arreglo pantalla negra del reproductor y sesion de AniList
+- Última versión: 0.5.1 (`v0.5.1`)
+- Integrada: 2026-12-02 02:27 UTC
 <!-- AUTO:END -->
 
 ## Terminado

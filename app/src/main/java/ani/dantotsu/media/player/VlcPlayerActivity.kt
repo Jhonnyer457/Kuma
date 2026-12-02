@@ -108,6 +108,10 @@ class VlcPlayerActivity : AppCompatActivity(), MediaPlayer.EventListener {
     private var ended = false
     private var currentVideoUrl = ""
     private var pendingSubtitles: List<Subtitle> = emptyList()
+    private var currentHeaders: Map<String, String> = emptyMap()
+    private var softwareDecoding = false
+    private var softwareRetried = false
+    private var voutCount = 0
 
     private var speedIndex = 0
     private var resizeMode = 0
@@ -543,7 +547,6 @@ class VlcPlayerActivity : AppCompatActivity(), MediaPlayer.EventListener {
             "--clock-synchro=0",
             "--drop-late-frames",
             "--skip-frames",
-            "--avcodec-hw=any",
             "--no-audio-time-stretch"
         )
         val vlc = LibVLC(this, options)
@@ -600,7 +603,9 @@ class VlcPlayerActivity : AppCompatActivity(), MediaPlayer.EventListener {
         lengthSaved = false
         settingsApplied = false
         currentVideoUrl = url
+        currentHeaders = headers
         pendingSubtitles = subtitles
+        voutCount = 0
         try {
             val mp = ensurePlayer()
             val vlc = libVLC ?: return
@@ -630,11 +635,14 @@ class VlcPlayerActivity : AppCompatActivity(), MediaPlayer.EventListener {
             if (startMs > 1000L) {
                 vlcMedia.addOption(":start-time=${String.format(Locale.US, "%.3f", startMs / 1000.0)}")
             }
-            vlcMedia.setHWDecoderEnabled(true, true)
+            // Decodificador por hardware si es posible (sin forzarlo); software si falla
+            vlcMedia.setHWDecoderEnabled(!softwareDecoding, false)
             mp.media = vlcMedia
             vlcMedia.release()
             if (playWhenReady) mp.play()
             scheduleHideControls()
+            handler.removeCallbacks(voutWatchdog)
+            handler.postDelayed(voutWatchdog, 8000)
         } catch (e: Exception) {
             Logger.log("VlcPlayer: $e")
             progress.visibility = View.GONE
@@ -642,6 +650,24 @@ class VlcPlayerActivity : AppCompatActivity(), MediaPlayer.EventListener {
             errorView.text = getString(R.string.vlc_init_error, e.message ?: "")
             snackString(getString(R.string.vlc_init_error, e.message ?: ""), this)
         }
+    }
+
+    /** Si tras 8 s suena pero no hay salida de video (pantalla negra), reintenta con decodificación por software. */
+    private val voutWatchdog = Runnable {
+        val mp = mediaPlayer ?: return@Runnable
+        if (voutCount == 0 && mp.isPlaying && mp.hasMedia()) {
+            Logger.log("VlcPlayer: sin salida de video tras 8 s, reintentando con software")
+            retryWithSoftware()
+        }
+    }
+
+    private fun retryWithSoftware(): Boolean {
+        if (softwareRetried || currentVideoUrl.isBlank()) return false
+        softwareRetried = true
+        softwareDecoding = true
+        val pos = mediaPlayer?.time ?: 0L
+        startPlayback(currentVideoUrl, currentHeaders, pos, pendingSubtitles)
+        return true
     }
 
     override fun onEvent(event: MediaPlayer.Event) {
@@ -667,7 +693,14 @@ class VlcPlayerActivity : AppCompatActivity(), MediaPlayer.EventListener {
                 onEnded()
             }
 
+            MediaPlayer.Event.Vout -> {
+                voutCount = event.voutCount
+                Logger.log("VlcPlayer: Vout=$voutCount")
+            }
+
             MediaPlayer.Event.EncounteredError -> {
+                Logger.log("VlcPlayer: EncounteredError url=$currentVideoUrl software=$softwareDecoding")
+                if (retryWithSoftware()) return
                 progress.visibility = View.GONE
                 errorView.visibility = View.VISIBLE
                 errorView.text = getString(R.string.vlc_playback_error)

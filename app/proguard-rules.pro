@@ -183,3 +183,6 @@
 -dontwarn com.google.android.gms.internal.mlkit_vision**
 -keep class com.google.firebase.components.** { *; }
 -keep class * implements com.google.firebase.components.ComponentRegistrar { *; }
+# LibVLC: el codigo nativo (JNI) busca clases y metodos Java por nombre; R8 no debe tocarlos
+-keep class org.videolan.** { *; }
+-dontwarn org.videolan.**

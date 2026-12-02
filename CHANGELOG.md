@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.5.1] - 2026-12-02 (entrega 008) — Arreglo pantalla negra del reproductor y sesion de AniList
+
+### Añadido
+- Registro de errores del reproductor LibVLC (Vout, errores) en el log
+
+### Cambiado
+- LibVLC ya no fuerza el decodificador por hardware; si falla o no hay imagen tras 8 s, reintenta con software
+
+### Corregido
+- Pantalla negra al reproducir: R8 eliminaba clases de LibVLC que usa el codigo nativo (reglas keep en proguard-rules.pro)
+- AniList: el id de usuario se restaura al iniciar, evitando 'User ID/Name & Type arguments required', consultas repetidas que agotaban el limite de peticiones y progreso sin guardar
+
 ## [0.5.0] - 2026-12-02 (entrega 007) — LibVLC como unico motor de video
 
 ### Añadido

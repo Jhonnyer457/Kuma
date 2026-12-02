@@ -276,6 +276,11 @@ object Anilist {
 
     fun getSavedToken(): Boolean {
         token = PrefManager.getVal(PrefName.AnilistToken, null as String?)
+        // Restaura el id guardado: sin esto userid queda null hasta que termina getUserData()
+        // y las consultas del inicio / el guardado de progreso fallan o se omiten.
+        if (userid == null && !token.isNullOrEmpty()) {
+            userid = PrefManager.getVal<String>(PrefName.AnilistUserId).toIntOrNull()
+        }
         return !token.isNullOrEmpty()
     }
 

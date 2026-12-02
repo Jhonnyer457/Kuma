@@ -68,5 +68,15 @@
     "sha256": "83efb4c2c1779fa861f9bbba34967ad4d92a7981ab7496fc989565dbc5c1d625",
     "fecha": "2026-12-02 01:46 UTC",
     "archivo": "deliveries/processed/entrega-007.zip"
+  },
+  {
+    "entrega": 8,
+    "version": "0.5.1",
+    "tag": "v0.5.1",
+    "tipo": "incremental",
+    "titulo": "Arreglo pantalla negra del reproductor y sesion de AniList",
+    "sha256": "570a5ce7ef424ed69ba81606429a25051ac2556746b66fcf87ab54d8be1c38a2",
+    "fecha": "2026-12-02 02:27 UTC",
+    "archivo": "deliveries/processed/entrega-008.zip"
   }
 ]
