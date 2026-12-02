@@ -1,0 +1,373 @@
+package ani.dantotsu.settings
+
+import android.content.Context
+import android.content.Intent
+import android.graphics.drawable.Animatable
+import android.os.Build.BRAND
+import android.os.Build.DEVICE
+import android.os.Build.SUPPORTED_ABIS
+import android.os.Build.VERSION.CODENAME
+import android.os.Build.VERSION.RELEASE
+import android.os.Build.VERSION.SDK_INT
+import android.os.Bundle
+import android.view.View
+import android.view.ViewGroup
+import android.widget.TextView
+import androidx.activity.addCallback
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.updateLayoutParams
+import androidx.lifecycle.lifecycleScope
+import androidx.recyclerview.widget.LinearLayoutManager
+import ani.dantotsu.BuildConfig
+import ani.dantotsu.Mapper
+import ani.dantotsu.R
+import ani.dantotsu.client
+import ani.dantotsu.copyToClipboard
+import ani.dantotsu.databinding.ActivitySettingsBinding
+import ani.dantotsu.initActivity
+import ani.dantotsu.navBarHeight
+import ani.dantotsu.openLinkInBrowser
+import ani.dantotsu.others.AppUpdater
+import ani.dantotsu.others.CustomBottomDialog
+import ani.dantotsu.pop
+import ani.dantotsu.setSafeOnClickListener
+import ani.dantotsu.settings.saving.PrefManager
+import ani.dantotsu.settings.saving.PrefName
+import ani.dantotsu.snackString
+import ani.dantotsu.startMainActivity
+import ani.dantotsu.statusBarHeight
+import ani.dantotsu.themes.ThemeManager
+import ani.dantotsu.toast
+import ani.dantotsu.util.Logger
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import kotlin.random.Random
+
+
+class SettingsActivity : AppCompatActivity() {
+    lateinit var binding: ActivitySettingsBinding
+    private var cursedCounter = 0
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        ThemeManager(this).applyTheme()
+        initActivity(this)
+        binding = ActivitySettingsBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        setupHeaderAndVersion()
+        setupBackNavigation()
+        val mainAdapter = SettingsAdapter(buildSettingsItems(this))
+        val searchAdapter = ani.dantotsu.settings.search.SettingsSearchAdapter(emptyList())
+        binding.settingsRecyclerView.apply {
+            adapter = mainAdapter
+            layoutManager = LinearLayoutManager(this@SettingsActivity, LinearLayoutManager.VERTICAL, false)
+            setHasFixedSize(true)
+        }
+        setupSettingsSearch(mainAdapter, searchAdapter)
+        setupSocialButtonsAndLinks()
+        setupEasterEggAndDonationPrompt()
+    }
+
+    private fun setupHeaderAndVersion() {
+        binding.apply {
+            settingsVersion.apply {
+                text = getString(R.string.version_current, BuildConfig.VERSION_NAME)
+                setOnLongClickListener {
+                    copyToClipboard(getDeviceInfo(), false)
+                    toast(getString(R.string.copied_device_info))
+                    true
+                }
+            }
+            checkIfOutdated()
+            settingsContainer.updateLayoutParams<ViewGroup.MarginLayoutParams> {
+                topMargin = statusBarHeight
+                bottomMargin = navBarHeight
+            }
+        }
+    }
+
+    private fun setupBackNavigation() {
+        onBackPressedDispatcher.addCallback(this) {
+            if (binding.settingsSearchBarText.text?.isNotBlank() == true) {
+                binding.settingsSearchBarText.setText("")
+            } else if (PrefManager.getCustomVal("reload", false)) {
+                startMainActivity(this@SettingsActivity)
+                PrefManager.setCustomVal("reload", false)
+            } else {
+                finish()
+            }
+        }
+
+        binding.settingsBack.setOnClickListener {
+            if (binding.settingsSearchBarText.text?.isNotBlank() == true) {
+                binding.settingsSearchBarText.setText("")
+            } else {
+                onBackPressedDispatcher.onBackPressed()
+            }
+        }
+    }
+
+    private fun setupSettingsSearch(
+        mainAdapter: SettingsAdapter,
+        searchAdapter: ani.dantotsu.settings.search.SettingsSearchAdapter
+    ) {
+        val context = this
+        binding.settingsSearchBarText.addTextChangedListener(object : android.text.TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                val query = s?.toString()?.trim() ?: ""
+                if (query.isNotEmpty()) {
+                    val results = ani.dantotsu.settings.search.SettingsRegistry.search(context, query)
+                    if (results.isNotEmpty()) {
+                        searchAdapter.updateResults(results)
+                        binding.settingsRecyclerView.adapter = searchAdapter
+                        binding.settingsRecyclerView.visibility = View.VISIBLE
+                        binding.settingsEmptyLayout.visibility = View.GONE
+                    } else {
+                        binding.settingsRecyclerView.visibility = View.GONE
+                        binding.settingsEmptyLayout.visibility = View.VISIBLE
+                    }
+                    binding.settingsFooterLayout.visibility = View.GONE
+                    binding.settingsSearchBar.setEndIconDrawable(R.drawable.ic_round_close_24)
+                    binding.settingsSearchBar.setEndIconOnClickListener {
+                        binding.settingsSearchBarText.setText("")
+                    }
+                } else {
+                    binding.settingsRecyclerView.adapter = mainAdapter
+                    binding.settingsRecyclerView.visibility = View.VISIBLE
+                    binding.settingsEmptyLayout.visibility = View.GONE
+                    binding.settingsFooterLayout.visibility = View.VISIBLE
+                    binding.settingsSearchBar.setEndIconDrawable(R.drawable.ic_round_search_24)
+                    binding.settingsSearchBar.setEndIconOnClickListener(null)
+                }
+            }
+            override fun afterTextChanged(s: android.text.Editable?) {}
+        })
+    }
+
+    private fun setupSocialButtonsAndLinks() {
+        binding.apply {
+            settingsLogo.setOnLongClickListener {
+                lifecycleScope.launch(Dispatchers.IO) {
+                    AppUpdater.check(this@SettingsActivity, true)
+                }
+                true
+            }
+
+            settingBuyMeCoffee.setOnClickListener {
+                lifecycleScope.launch { it.pop() }
+                openLinkInBrowser(getString(R.string.coffee))
+            }
+            lifecycleScope.launch {
+                settingBuyMeCoffee.pop()
+            }
+
+            loginDiscord.setOnClickListener {
+                openLinkInBrowser(getString(R.string.discord))
+            }
+            loginGithub.setOnClickListener {
+                openLinkInBrowser(getString(R.string.github))
+            }
+        }
+    }
+
+    private fun setupEasterEggAndDonationPrompt() {
+        binding.apply {
+            (settingsLogo.drawable as Animatable).start()
+            val array = resources.getStringArray(R.array.tips)
+
+            settingsLogo.setSafeOnClickListener {
+                cursedCounter++
+                (settingsLogo.drawable as Animatable).start()
+                if (cursedCounter % 16 == 0) {
+                    val oldVal: Boolean = PrefManager.getVal(PrefName.OC)
+                    toast(if (!oldVal) R.string.omega_cursed else R.string.omega_freed)
+                    PrefManager.setVal(PrefName.OC, !oldVal)
+                } else {
+                    snackString(array[(Math.random() * array.size).toInt()], this@SettingsActivity)
+                }
+            }
+
+        }
+    }
+
+    private fun checkIfOutdated() {
+        lifecycleScope.launch(Dispatchers.IO) {
+            try {
+                val res = client.get("https://api.github.com/repos/${getString(R.string.repo)}/releases/latest")
+                if (res.code == 200) {
+                    val json = Mapper.json.parseToJsonElement(res.text).jsonObject
+                    val tagName = json["tag_name"]?.jsonPrimitive?.contentOrNull
+                    if (tagName != null && isOutdated(tagName, BuildConfig.VERSION_NAME)) {
+                        withContext(Dispatchers.Main) {
+                            binding.settingsVersion.text = getString(
+                                R.string.version_current_outdated,
+                                BuildConfig.VERSION_NAME
+                            )
+                            binding.settingsVersion.setOnClickListener {
+                                openLinkInBrowser("https://github.com/${getString(R.string.repo)}/releases/latest")
+                            }
+                        }
+                    }
+                }
+            } catch (e: Exception) {
+                Logger.log("Failed to check dantotsu-updater releases: ${e.message}")
+            }
+        }
+    }
+
+    private fun isOutdated(latestTag: String, currentVersion: String): Boolean =
+        ani.dantotsu.util.VersionUtil.isOutdated(latestTag, currentVersion)
+
+    companion object {
+        fun getDeviceInfo(): String {
+            return """
+                dantotsu Version: ${BuildConfig.VERSION_NAME}
+                Device: $BRAND $DEVICE
+                Architecture: ${getArch()}
+                OS Version: $CODENAME $RELEASE ($SDK_INT)
+            """.trimIndent()
+        }
+
+        private fun getArch(): String {
+            SUPPORTED_ABIS.forEach {
+                when (it) {
+                    "arm64-v8a" -> return "aarch64"
+                    "armeabi-v7a" -> return "arm"
+                    "x86_64" -> return "x86_64"
+                    "x86" -> return "i686"
+                }
+            }
+            return System.getProperty("os.arch") ?: System.getProperty("os.product.cpu.abi")
+            ?: "Unknown Architecture"
+        }
+    }
+
+    override fun onResume() {
+        ThemeManager(this).applyTheme()
+        super.onResume()
+    }
+    private fun buildSettingsItems(context: Context): ArrayList<Settings> {
+        return arrayListOf(
+                    Settings(
+                        type = 1,
+                        name = getString(R.string.accounts),
+                        desc = getString(R.string.accounts_desc),
+                        icon = R.drawable.ic_round_person_24,
+                        onClick = {
+                            startActivity(Intent(context, SettingsAccountActivity::class.java))
+                        },
+                        isActivity = true
+                    ),
+                    Settings(
+                        type = 1,
+                        name = getString(R.string.theme),
+                        desc = getString(R.string.theme_desc),
+                        icon = R.drawable.ic_palette,
+                        onClick = {
+                            startActivity(Intent(context, SettingsThemeActivity::class.java))
+                        },
+                        isActivity = true
+                    ),
+                    Settings(
+                        type = 1,
+                        name = getString(R.string.common),
+                        desc = getString(R.string.common_desc),
+                        icon = R.drawable.ic_lightbulb_24,
+                        onClick = {
+                            startActivity(Intent(context, SettingsCommonActivity::class.java))
+                        },
+                        isActivity = true
+                    ),
+                    Settings(
+                        type = 1,
+                        name = getString(R.string.label_data_storage),
+                        desc = getString(R.string.label_data_storage_desc),
+                        icon = R.drawable.ic_round_folder_24,
+                        onClick = {
+                            startActivity(Intent(context, ani.dantotsu.settings.data.SettingsDataActivity::class.java))
+                        },
+                        isActivity = true
+                    ),
+                    Settings(
+                        type = 1,
+                        name = getString(R.string.anime),
+                        desc = getString(R.string.anime_desc),
+                        icon = R.drawable.ic_round_movie_filter_24,
+                        onClick = {
+                            startActivity(Intent(context, SettingsAnimeActivity::class.java))
+                        },
+                        isActivity = true
+                    ),
+                    Settings(
+                        type = 1,
+                        name = getString(R.string.manga),
+                        desc = getString(R.string.manga_desc),
+                        icon = R.drawable.ic_round_import_contacts_24,
+                        onClick = {
+                            startActivity(Intent(context, SettingsMangaActivity::class.java))
+                        },
+                        isActivity = true
+                    ),
+                    Settings(
+                        type = 1,
+                        name = getString(R.string.extensions),
+                        desc = getString(R.string.extensions_desc),
+                        icon = R.drawable.ic_extension,
+                        onClick = {
+                            startActivity(Intent(context, SettingsExtensionsActivity::class.java))
+                        },
+                        isActivity = true
+                    ),
+                    /*
+                    Settings(
+                        type = 1,
+                        name = getString(R.string.addons),
+                        desc = getString(R.string.addons_desc),
+                        icon = R.drawable.ic_round_restaurant_24,
+                        onClick = {
+                            startActivity(Intent(context, SettingsAddonActivity::class.java))
+                        },
+                        isActivity = true
+                    ),
+                    */
+                    Settings(
+                        type = 1,
+                        name = getString(R.string.torrent_settings),
+                        desc = getString(R.string.torrent_settings_desc),
+                        icon = R.drawable.ic_round_dns_24,
+                        onClick = {
+                            startActivity(Intent(context, TorrentSettingsActivity::class.java))
+                        },
+                        isActivity = true
+                    ),
+                    Settings(
+                        type = 1,
+                        name = getString(R.string.notifications),
+                        desc = getString(R.string.notifications_desc),
+                        icon = R.drawable.ic_round_notifications_none_24,
+                        onClick = {
+                            startActivity(Intent(context, SettingsNotificationActivity::class.java))
+                        },
+                        isActivity = true
+                    ),
+                    Settings(
+                        type = 1,
+                        name = getString(R.string.about),
+                        desc = getString(R.string.about_desc),
+                        icon = R.drawable.ic_round_info_24,
+                        onClick = {
+                            startActivity(Intent(context, SettingsAboutActivity::class.java))
+                        },
+                        isActivity = true
+                    )
+                )
+    }
+
+}
