@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.6.1] - 2026-12-02 (entrega 011) — UI Películas/Series — Etapa UI.2 (buscar, avatar, hero, accesos rápidos)
+
+### Añadido
+- Barra superior Buscar + avatar circular en las pantallas de Películas y Series (estilo Anime/Manga)
+- Hero / cabecera destacada con la primera película o serie en tendencia (backdrop, score, géneros, status, sinopsis)
+- Tarjetas de acceso rápido: Géneros, Top rated, Popular, Now playing / On the air
+- Layout item_tmdb_page_header.xml y drawable gradient_bottom_scrim.xml
+
+### Cambiado
+- TmdbCatalogAdapter: ahora gestiona header de página (TYPE_HEADER) + secciones con carruseles (TYPE_SECTION)
+- TmdbCatalogFragment: pasa el ítem hero, cablea búsqueda, avatar y acciones rápidas; el carrusel de trending omite el primer ítem si ya está en el hero
+- fragment_tmdb_catalog.xml: padding superior ajustado para el nuevo header
+
 ## [0.6.0] - 2026-12-02 (entrega 010) — Rediseño visual de Películas y Series al estilo Kuma (Etapa UI.1)
 
 ### Añadido

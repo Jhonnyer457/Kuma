@@ -98,5 +98,15 @@
     "sha256": "0a3c71b2fde3c0fabe8e37d6abca3498d002dc0300a9b980841eef8e2124d174",
     "fecha": "2026-12-02 05:38 UTC",
     "archivo": "deliveries/processed/entrega-010.zip"
+  },
+  {
+    "entrega": 11,
+    "version": "0.6.1",
+    "tag": "v0.6.1",
+    "tipo": "incremental",
+    "titulo": "UI Películas/Series — Etapa UI.2 (buscar, avatar, hero, accesos rápidos)",
+    "sha256": "e3f9f92f9323dd1c061e8453cb45aa974338cd0a7d457ce28f2831f91855ebd1",
+    "fecha": "2026-12-02 07:46 UTC",
+    "archivo": "deliveries/processed/Etapa-011.zip"
   }
 ]

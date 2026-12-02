@@ -1,9 +1,9 @@
 # Estado del proyecto
 
 <!-- AUTO:START -->
-- Última entrega: 010 — Rediseño visual de Películas y Series al estilo Kuma (Etapa UI.1)
-- Última versión: 0.6.0 (`v0.6.0`)
-- Integrada: 2026-12-02 05:38 UTC
+- Última entrega: 011 — UI Películas/Series — Etapa UI.2 (buscar, avatar, hero, accesos rápidos)
+- Última versión: 0.6.1 (`v0.6.1`)
+- Integrada: 2026-12-02 07:46 UTC
 <!-- AUTO:END -->
 
 ## Terminado
