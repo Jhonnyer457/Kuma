@@ -147,6 +147,8 @@ android {
             pickFirsts.add("**/libavutil.so")
             pickFirsts.add("**/libswresample.so")
             pickFirsts.add("**/libswscale.so")
+            // LibVLC + ass-kt (subtítulos) empaquetan el mismo libc++_shared.so
+            pickFirsts.add("**/libc++_shared.so")
         }
     }
 
