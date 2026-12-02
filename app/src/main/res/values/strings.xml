@@ -1503,4 +1503,8 @@ Non quae tempore quo provident laudantium qui illo dolor vel quia dolor et exerc
     <string name="tmdb_open_stream_error">Could not open stream: %1$s</string>
     <string name="tmdb_not_configured_catalog">Configure your TMDB API key in Settings → Accounts</string>
 
+
+    <string name="tmdb_player_error">Playback error: %1$s</string>
+    <string name="tmdb_open_stream_error_short">No stream URL</string>
+
 </resources>

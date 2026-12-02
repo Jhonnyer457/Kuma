@@ -1,7 +1,6 @@
 package ani.dantotsu.media.tmdb
 
 import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.widget.ImageView
@@ -136,15 +135,17 @@ class TmdbDetailActivity : AppCompatActivity() {
                 streamsList.adapter = null
             } else {
                 streamsList.adapter = TmdbStreamsAdapter(streams) { stream ->
-                    // Por ahora abrimos con el intent de video del sistema.
-                    // En Parte 3 se sustituye por LibVLC con headers.
                     try {
-                        val intent = Intent(Intent.ACTION_VIEW).apply {
-                            setDataAndType(Uri.parse(stream.url), "video/*")
-                            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                            stream.headers.forEach { (k, v) ->
-                                // Algunos players respetan headers vía extras; no es estándar.
-                            }
+                        val intent = Intent(this@TmdbDetailActivity, TmdbPlayerActivity::class.java).apply {
+                            putExtra(TmdbPlayerActivity.EXTRA_URL, stream.url)
+                            putExtra(
+                                TmdbPlayerActivity.EXTRA_TITLE,
+                                stream.name.ifBlank { stream.title }.ifBlank { item?.title.orEmpty() }
+                            )
+                            putExtra(
+                                TmdbPlayerActivity.EXTRA_HEADERS,
+                                HashMap(stream.headers)
+                            )
                         }
                         startActivity(intent)
                     } catch (e: Exception) {

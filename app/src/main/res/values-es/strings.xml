@@ -1323,4 +1323,8 @@
     <string name="tmdb_open_stream_error">No se pudo abrir el stream: %1$s</string>
     <string name="tmdb_not_configured_catalog">Configura la clave de TMDB en Ajustes → Cuentas</string>
 
+
+    <string name="tmdb_player_error">Error de reproducción: %1$s</string>
+    <string name="tmdb_open_stream_error_short">Sin URL de stream</string>
+
 </resources>

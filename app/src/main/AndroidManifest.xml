@@ -298,6 +298,13 @@
             android:name=".media.tmdb.TmdbDetailActivity"
             android:parentActivityName=".MainActivity"
             android:theme="@style/Theme.Dantotsu.NeverCutout" />
+        <activity
+            android:name=".media.tmdb.TmdbPlayerActivity"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|uiMode"
+            android:parentActivityName=".media.tmdb.TmdbDetailActivity"
+            android:supportsPictureInPicture="true"
+            android:theme="@style/Theme.Dantotsu.NeverCutout"
+            android:screenOrientation="sensorLandscape" />
         <activity android:name=".home.NoInternet" />
         <activity android:name=".others.CrashActivity"
             android:excludeFromRecents="true"
