@@ -10,7 +10,7 @@ import android.widget.TextView
 import androidx.core.view.updatePaddingRelative
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
-import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import ani.dantotsu.R
@@ -24,8 +24,13 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * Catálogo de Películas o Series desde TMDB.
- * Secciones: Tendencias, En cartelera / En emisión, Populares, Mejor valoradas.
+ * Catálogo de Películas o Series desde TMDB — rediseño visual estilo Kuma (Anime/Manga).
+ *
+ * Etapa UI.1:
+ * - Carruseles horizontales por sección (en lugar de grid 2 columnas).
+ * - Carátulas con esquinas redondeadas + badge de puntuación rosa + punto de estado.
+ * - Encabezados de sección con flecha →.
+ * - Datos 100% TMDB (nunca AniList).
  */
 class TmdbCatalogFragment : Fragment() {
 
@@ -59,23 +64,25 @@ class TmdbCatalogFragment : Fragment() {
         emptyView = root.findViewById(R.id.tmdbEmpty)
         progress = root.findViewById(R.id.tmdbProgress)
 
-        val glm = GridLayoutManager(requireContext(), 2)
-        glm.spanSizeLookup = object : GridLayoutManager.SpanSizeLookup() {
-            override fun getSpanSize(position: Int): Int {
-                return if (adapter?.isHeader(position) == true) 2 else 1
-            }
-        }
-        recycler?.layoutManager = glm
-        adapter = TmdbCatalogAdapter { item ->
-            startActivity(
-                Intent(requireContext(), TmdbDetailActivity::class.java).apply {
-                    putExtra(TmdbDetailActivity.EXTRA_KIND, if (kind == Tmdb.MediaKind.MOVIE) "movie" else "tv")
-                    putExtra(TmdbDetailActivity.EXTRA_ID, item.id)
-                }
-            )
-        }
+        // Vertical list of horizontal carousels (estilo Kuma)
+        recycler?.layoutManager = LinearLayoutManager(requireContext())
+        adapter = TmdbCatalogAdapter(
+            onClick = { item ->
+                startActivity(
+                    Intent(requireContext(), TmdbDetailActivity::class.java).apply {
+                        putExtra(
+                            TmdbDetailActivity.EXTRA_KIND,
+                            if (kind == Tmdb.MediaKind.MOVIE) "movie" else "tv"
+                        )
+                        putExtra(TmdbDetailActivity.EXTRA_ID, item.id)
+                    }
+                )
+            },
+            onHeaderClick = { /* TODO: abrir lista completa de la sección */ }
+        )
         recycler?.adapter = adapter
-        recycler?.updatePaddingRelative(bottom = navBarHeight + 24f.px)
+        recycler?.updatePaddingRelative(bottom = navBarHeight + 80f.px)
+        recycler?.clipToPadding = false
 
         refresh?.setOnRefreshListener { load(force = true) }
         return root
@@ -125,20 +132,20 @@ class TmdbCatalogFragment : Fragment() {
 
                 sections.clear()
                 if (trending.results.isNotEmpty()) {
-                    sections += Section(getString(R.string.tmdb_trending), trending.results.take(12))
+                    sections += Section(getString(R.string.tmdb_trending), trending.results.take(14))
                 }
                 if (extra.results.isNotEmpty()) {
                     val title = when (kind) {
                         Tmdb.MediaKind.MOVIE -> getString(R.string.tmdb_now_playing)
                         Tmdb.MediaKind.TV -> getString(R.string.tmdb_on_the_air)
                     }
-                    sections += Section(title, extra.results.take(12))
+                    sections += Section(title, extra.results.take(14))
                 }
                 if (popular.results.isNotEmpty()) {
-                    sections += Section(getString(R.string.tmdb_popular), popular.results.take(12))
+                    sections += Section(getString(R.string.tmdb_popular), popular.results.take(14))
                 }
                 if (top.results.isNotEmpty()) {
-                    sections += Section(getString(R.string.tmdb_top_rated), top.results.take(12))
+                    sections += Section(getString(R.string.tmdb_top_rated), top.results.take(14))
                 }
 
                 adapter?.submit(sections.toList())
@@ -146,7 +153,10 @@ class TmdbCatalogFragment : Fragment() {
                 emptyView?.visibility = if (sections.isEmpty()) View.VISIBLE else View.GONE
                 if (sections.isEmpty()) emptyView?.setText(R.string.tmdb_empty)
             } catch (e: Exception) {
-                snackString(getString(R.string.tmdb_load_error, e.message ?: ""), requireActivity())
+                snackString(
+                    getString(R.string.tmdb_load_error, e.message ?: ""),
+                    requireActivity()
+                )
                 emptyView?.visibility = View.VISIBLE
                 emptyView?.setText(R.string.tmdb_load_error_short)
             } finally {

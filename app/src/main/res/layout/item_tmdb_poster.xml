@@ -1,32 +1,83 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Carátula estilo Kuma (Anime/Manga): CardView redondeado + badge de puntuación -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
+    android:layout_width="wrap_content"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:padding="6dp">
+    android:paddingStart="6dp"
+    android:paddingEnd="6dp"
+    android:paddingBottom="8dp">
 
-    <ImageView
-        android:id="@+id/tmdbPoster"
-        android:layout_width="match_parent"
-        android:layout_height="220dp"
-        android:scaleType="centerCrop"
-        android:background="?attr/colorSurfaceVariant"
-        tools:ignore="ContentDescription" />
+    <FrameLayout
+        android:layout_width="118dp"
+        android:layout_height="178dp">
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:cardCornerRadius="14dp"
+            app:cardElevation="3dp"
+            app:cardBackgroundColor="?attr/colorSurfaceVariant">
+
+            <ImageView
+                android:id="@+id/tmdbPoster"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                tools:ignore="ContentDescription" />
+
+        </androidx.cardview.widget.CardView>
+
+        <!-- Badge de puntuación estilo Kuma (rosa inferior derecho) -->
+        <LinearLayout
+            android:id="@+id/tmdbScoreContainer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="6dp"
+            android:background="@drawable/item_score"
+            android:backgroundTint="#E91E8C"
+            android:orientation="horizontal"
+            android:paddingStart="7dp"
+            android:paddingTop="2dp"
+            android:paddingEnd="7dp"
+            android:paddingBottom="2dp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/tmdbRating"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppins_bold"
+                android:textColor="@android:color/white"
+                android:textSize="11sp"
+                tools:text="7.5★" />
+        </LinearLayout>
+
+        <!-- Punto de estado (verde) -->
+        <View
+            android:id="@+id/tmdbStatusDot"
+            android:layout_width="10dp"
+            android:layout_height="10dp"
+            android:layout_gravity="bottom|start"
+            android:layout_margin="8dp"
+            android:background="@drawable/item_score"
+            android:backgroundTint="#4CAF50"
+            android:visibility="gone" />
+    </FrameLayout>
 
     <TextView
         android:id="@+id/tmdbTitle"
-        android:layout_width="match_parent"
+        android:layout_width="118dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="6dp"
         android:ellipsize="end"
+        android:fontFamily="@font/poppins_bold"
         android:maxLines="2"
-        android:textAppearance="?attr/textAppearanceBodyMedium" />
+        android:textColor="?android:attr/textColorPrimary"
+        android:textSize="12sp"
+        tools:text="Título de la película" />
 
-    <TextView
-        android:id="@+id/tmdbRating"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:textAppearance="?attr/textAppearanceBodySmall"
-        android:alpha="0.7" />
 </LinearLayout>

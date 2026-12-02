@@ -88,5 +88,15 @@
     "sha256": "6139f8c9a81fda026bc5aa58a55424de0679c40d4122ab5e33d2161c3ec390ba",
     "fecha": "2026-12-02 03:34 UTC",
     "archivo": "deliveries/processed/entrega-009.zip"
+  },
+  {
+    "entrega": 10,
+    "version": "0.6.0",
+    "tag": "v0.6.0",
+    "tipo": "incremental",
+    "titulo": "Rediseño visual de Películas y Series al estilo Kuma (Etapa UI.1)",
+    "sha256": "0a3c71b2fde3c0fabe8e37d6abca3498d002dc0300a9b980841eef8e2124d174",
+    "fecha": "2026-12-02 05:38 UTC",
+    "archivo": "deliveries/processed/entrega-010.zip"
   }
 ]

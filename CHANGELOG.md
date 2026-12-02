@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.6.0] - 2026-12-02 (entrega 010) — Rediseño visual de Películas y Series al estilo Kuma (Etapa UI.1)
+
+### Añadido
+- Carruseles horizontales por sección en Películas y Series (estilo Anime/Manga)
+- Layout item_tmdb_section.xml para encabezado + carrusel
+- Badge de puntuación rosa y punto de estado en carátulas TMDB
+
+### Cambiado
+- item_tmdb_poster.xml: CardView redondeado 14dp, badge de score y tipografía Poppins
+- item_tmdb_header.xml: título + flecha → al estilo de las secciones de Anime/Manga
+- TmdbCatalogAdapter: ahora gestiona secciones con carruseles horizontales internos
+- TmdbCatalogFragment: LinearLayoutManager vertical de secciones en lugar de grid 2 columnas
+- fragment_tmdb_catalog.xml: padding y fondo alineados al resto de Kuma
+
 ## [0.5.2] - 2026-12-02 (entrega 009) — Descargas, cookies de Cloudflare, servidores y barras del reproductor
 
 ### Añadido
