@@ -67,7 +67,7 @@ class SettingsExtensionsActivity : AppCompatActivity() {
             fun setExtensionOutput(repoInventory: ViewGroup, type: MediaType) {
                 repoInventory.removeAllViews()
                 val prefName: PrefName = when (type) {
-                    MediaType.ANIME -> {
+                    MediaType.ANIME, MediaType.MOVIE, MediaType.SERIES -> {
                         PrefName.AnimeExtensionRepos
                     }
 

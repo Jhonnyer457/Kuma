@@ -10,7 +10,6 @@ glide = "5.0.9"
 exo = "1.11.1"
 markwon = "4.6.2"
 groupie = "2.10.1"
-nextlib = "0.8.4"
 ass = "0.5.1"
 libtorrent4j = "2.1.0-39"
 shizuku = "13.1.5"
@@ -96,18 +95,13 @@ glide-transform = "jp.wasabeef:glide-transformations:4.3.0"
 # Media3 / Exo
 media3-exoplayer = { module = "androidx.media3:media3-exoplayer", version.ref = "exo" }
 libvlc = { module = "org.videolan.android:libvlc-all", version.ref = "libvlc" }
-media3-ui = { module = "androidx.media3:media3-ui", version.ref = "exo" }
 media3-hls = { module = "androidx.media3:media3-exoplayer-hls", version.ref = "exo" }
 media3-dash = { module = "androidx.media3:media3-exoplayer-dash", version.ref = "exo" }
 media3-okhttp = { module = "androidx.media3:media3-datasource-okhttp", version.ref = "exo" }
 media3-cronet = { module = "androidx.media3:media3-datasource-cronet", version.ref = "exo" }
 play-services-cronet = "com.google.android.gms:play-services-cronet:18.1.1"
-media3-session = { module = "androidx.media3:media3-session", version.ref = "exo" }
-media3-cast = { module = "androidx.media3:media3-cast", version.ref = "exo" }
-media3-effect = { module = "androidx.media3:media3-effect", version.ref = "exo" }
 
 # Extra Media
-nextlib = { module = "com.github.anilbeesetti.nextlib:nextlib-media3ext", version.ref = "nextlib" }
 ass-media = { module = "io.github.peerless2012:ass-media", version.ref = "ass" }
 ass-kt = { module = "io.github.peerless2012:ass-kt", version.ref = "ass" }
 
@@ -215,15 +209,12 @@ androidx = [
 
 glide = ["glide", "glide-okhttp", "glide-transform"]
 
+# Media3 SOLO para descargas (DownloadManager/DRM offline). La reproducción es 100% LibVLC.
 media3 = [
     "media3-exoplayer",
-    "media3-ui",
     "media3-hls",
     "media3-dash",
-    "media3-okhttp",
-    "media3-session",
-    "media3-cast",
-    "media3-effect"
+    "media3-okhttp"
 ]
 
 subtitles = ["ass-media", "ass-kt"]

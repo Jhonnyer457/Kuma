@@ -957,7 +957,7 @@ internal object ExtensionLoader {
     private fun isPackageAnExtension(type: MediaType, pkgInfo: PackageInfo): Boolean {
         return when (type) {
             MediaType.NOVEL -> isNovelPackageAnExtension(pkgInfo)
-            MediaType.ANIME -> isAnimePackageAnExtension(pkgInfo)
+            MediaType.ANIME, MediaType.MOVIE, MediaType.SERIES -> isAnimePackageAnExtension(pkgInfo)
             MediaType.MANGA -> isMangaPackageAnExtension(pkgInfo)
         }
     }

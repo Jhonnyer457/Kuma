@@ -301,7 +301,7 @@ class SelectorDialogFragment : BottomSheetDialogFragment() {
         val currentKey = media?.anime?.selectedEpisode ?: ep.number
         media?.anime?.episodes?.getEpisode(currentKey)?.selectedExtractor = ep.selectedExtractor
         media?.anime?.episodes?.getEpisode(currentKey)?.selectedVideo = ep.selectedVideo
-        media?.let { startExoplayer(it) }
+        media?.let { startPlayer(it) }
         return true
     }
 
@@ -521,7 +521,7 @@ class SelectorDialogFragment : BottomSheetDialogFragment() {
         } else ""
         extractor.subtitles.forEach {
             if (it.language in selectedSubtitles) {
-                val resolvedUrl = ani.dantotsu.media.anime.player.PlayerSubtitleManager.resolveSubtitleUrl(
+                val resolvedUrl = ani.dantotsu.media.player.SubtitleUrlResolver.resolveSubtitleUrl(
                     it.file.url, embedUrl, selectedVideoUrl
                 )
                 subtitlesToDownload.add(Pair(resolvedUrl, it.language))
@@ -664,7 +664,7 @@ class SelectorDialogFragment : BottomSheetDialogFragment() {
             m.anime?.episodes?.getEpisode(currentKey)?.selectedVideo = chosenVideo
             sel.server = matchedExtractor.server.name
             model.saveSelected(m.id, sel)
-            startExoplayer(m)
+            startPlayer(m)
         } else {
             failToSelectorList(ep)
         }
@@ -757,7 +757,7 @@ class SelectorDialogFragment : BottomSheetDialogFragment() {
 
     @OptIn(DelicateCoroutinesApi::class)
     @SuppressLint("UnsafeOptInUsageError")
-    fun startExoplayer(media: Media) {
+    fun startPlayer(media: Media) {
         if (!isAdded || _binding == null) return
         prevEpisode = null
 
@@ -778,7 +778,7 @@ class SelectorDialogFragment : BottomSheetDialogFragment() {
             }
         }
 
-        launchDefaultExoplayer(media)
+        launchDefaultPlayer(media)
     }
 
     @OptIn(DelicateCoroutinesApi::class)
@@ -801,8 +801,8 @@ class SelectorDialogFragment : BottomSheetDialogFragment() {
 
                 if (launch == true) {
                     Intent(activity, VlcPlayerActivity::class.java).apply {
-                        ExoplayerView.media = media
-                        ExoplayerView.initialized = true
+                        VlcPlayerActivity.media = media
+                        VlcPlayerActivity.initialized = true
                         startActivity(this)
                     }
                 } else {
@@ -868,13 +868,13 @@ class SelectorDialogFragment : BottomSheetDialogFragment() {
         }
     }
 
-    private fun launchDefaultExoplayer(media: Media) {
+    private fun launchDefaultPlayer(media: Media) {
         dismissAllowingStateLoss()
         if (launch == true) {
             stopAddingToList()
             val intent = Intent(activity, VlcPlayerActivity::class.java)
-            ExoplayerView.media = media
-            ExoplayerView.initialized = true
+            VlcPlayerActivity.media = media
+            VlcPlayerActivity.initialized = true
             startActivity(intent)
         } else {
             val epKey = media.anime?.selectedEpisode
@@ -955,7 +955,7 @@ class SelectorDialogFragment : BottomSheetDialogFragment() {
                     media?.anime?.episodes?.get(epKey)?.selectedExtractor = extractor.server.name
                     media?.anime?.episodes?.get(epKey)?.selectedVideo = 0
                 }
-                startExoplayer(media!!)
+                startPlayer(media!!)
             } catch (e: Exception) {
                 Injekt.get<CrashlyticsInterface>().logException(e)
             }
@@ -1277,7 +1277,7 @@ class SelectorDialogFragment : BottomSheetDialogFragment() {
                             model.saveSelected(media!!.id, media!!.selected!!)
                         }
                         Log.d("AnimeDownloader", "Should start the player")
-                        startExoplayer(media!!)
+                        startPlayer(media!!)
                     }
                 }
                 itemView.setOnLongClickListener {

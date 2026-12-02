@@ -1511,5 +1511,11 @@ Non quae tempore quo provident laudantium qui illo dolor vel quia dolor et exerc
     <string name="vlc_no_source">Nothing to play</string>
     <string name="vlc_init_error">Could not start player: %1$s</string>
     <string name="vlc_playback_error">Playback error</string>
+    <string name="vlc_audio">Audio</string>
+    <string name="vlc_no_tracks">No tracks available</string>
+    <string name="vlc_aspect_fit">Original</string>
+    <string name="vlc_aspect_zoom">Zoom</string>
+    <string name="vlc_aspect_stretch">Stretch</string>
+    <string name="vlc_track_n">Track %1$d</string>
 
 </resources>

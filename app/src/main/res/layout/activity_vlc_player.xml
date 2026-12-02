@@ -130,6 +130,84 @@
                 android:textColor="#FFFFFF"
                 android:textAppearance="?attr/textAppearanceBodySmall"
                 android:text="00:00 / 00:00" />
+
+            <!-- Acciones: episodio anterior/siguiente, audio, subtítulos, velocidad, aspecto, fuente -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical|end"
+                android:orientation="horizontal">
+
+                <ImageButton
+                    android:id="@+id/vlcPrevEp"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:src="@drawable/ic_round_skip_previous_24"
+                    app:tint="#FFFFFF"
+                    tools:ignore="ContentDescription" />
+
+                <ImageButton
+                    android:id="@+id/vlcNextEp"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:src="@drawable/ic_round_skip_next_24"
+                    app:tint="#FFFFFF"
+                    tools:ignore="ContentDescription" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <ImageButton
+                    android:id="@+id/vlcSource"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:src="@drawable/ic_round_dns_24"
+                    app:tint="#FFFFFF"
+                    tools:ignore="ContentDescription" />
+
+                <ImageButton
+                    android:id="@+id/vlcAudio"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:src="@drawable/ic_round_audiotrack_24"
+                    app:tint="#FFFFFF"
+                    tools:ignore="ContentDescription" />
+
+                <ImageButton
+                    android:id="@+id/vlcSubs"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:src="@drawable/ic_round_subtitles_24"
+                    app:tint="#FFFFFF"
+                    tools:ignore="ContentDescription" />
+
+                <TextView
+                    android:id="@+id/vlcSpeed"
+                    android:layout_width="wrap_content"
+                    android:layout_height="44dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:gravity="center"
+                    android:minWidth="48dp"
+                    android:text="1x"
+                    android:textColor="#FFFFFF"
+                    android:textAppearance="?attr/textAppearanceLabelLarge" />
+
+                <ImageButton
+                    android:id="@+id/vlcAspect"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:src="@drawable/ic_round_fullscreen_24"
+                    app:tint="#FFFFFF"
+                    tools:ignore="ContentDescription" />
+            </LinearLayout>
         </LinearLayout>
     </FrameLayout>
 </FrameLayout>

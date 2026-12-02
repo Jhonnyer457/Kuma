@@ -208,7 +208,7 @@ private fun checkAndAutoDeleteDownload(media: Media, number: String) {
         val type = if (media.anime != null) MediaType.ANIME else if (media.format == "NOVEL") MediaType.NOVEL else MediaType.MANGA
         val downloadsManager = Injekt.get<DownloadsManager>()
         val downloadedTypes = when (type) {
-            MediaType.ANIME -> downloadsManager.animeDownloadedTypes
+            MediaType.ANIME, MediaType.MOVIE, MediaType.SERIES -> downloadsManager.animeDownloadedTypes
             MediaType.MANGA -> downloadsManager.mangaDownloadedTypes
             MediaType.NOVEL -> downloadsManager.novelDownloadedTypes
         }

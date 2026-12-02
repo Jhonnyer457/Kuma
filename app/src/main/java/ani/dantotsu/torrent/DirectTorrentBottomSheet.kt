@@ -31,7 +31,7 @@ import ani.dantotsu.media.MediaNameAdapter
 import ani.dantotsu.media.Selected
 import ani.dantotsu.media.anime.Anime
 import ani.dantotsu.media.anime.Episode
-import ani.dantotsu.media.anime.ExoplayerView
+import ani.dantotsu.media.player.VlcPlayerActivity
 import ani.dantotsu.parsers.Video
 import ani.dantotsu.parsers.VideoContainer
 import ani.dantotsu.parsers.VideoExtractor
@@ -494,7 +494,7 @@ class DirectTorrentBottomSheet : BottomSheetDialogFragment() {
         torrentAdapter?.notifyDataSetChanged()
     }
 
-    // ── File Clicked: build episode map and launch ExoPlayer ───────────────
+    // ── File Clicked: build episode map and launch LibVLC player ───────────────
 
     @SuppressLint("UnsafeOptInUsageError")
     private fun onFileClicked(clickedFileStat: FileStat) {
@@ -587,9 +587,9 @@ class DirectTorrentBottomSheet : BottomSheetDialogFragment() {
                     val bm = _binding ?: return@withContext
                     bm.torrentProgressBar.isVisible = false
                     bm.torrentStatusText.isVisible = false
-                    ExoplayerView.media = media
-                    ExoplayerView.initialized = true
-                    startActivity(Intent(currentAct, ExoplayerView::class.java))
+                    VlcPlayerActivity.media = media
+                    VlcPlayerActivity.initialized = true
+                    startActivity(Intent(currentAct, VlcPlayerActivity::class.java))
                     dismissAllowingStateLoss()
                 }
             } catch (e: Exception) {

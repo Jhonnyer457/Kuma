@@ -1331,5 +1331,11 @@
     <string name="vlc_no_source">No hay nada que reproducir</string>
     <string name="vlc_init_error">No se pudo iniciar el reproductor: %1$s</string>
     <string name="vlc_playback_error">Error de reproducción</string>
+    <string name="vlc_audio">Audio</string>
+    <string name="vlc_no_tracks">No hay pistas disponibles</string>
+    <string name="vlc_aspect_fit">Original</string>
+    <string name="vlc_aspect_zoom">Zoom</string>
+    <string name="vlc_aspect_stretch">Estirar</string>
+    <string name="vlc_track_n">Pista %1$d</string>
 
 </resources>

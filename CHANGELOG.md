@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.5.0] - 2026-12-02 (entrega 007) — LibVLC como unico motor de video
+
+### Añadido
+- Reproductor LibVLC: reanuda donde te quedaste, guarda el progreso en AniList/MAL, episodio anterior/siguiente con autoplay, cambio de servidor, audio, subtitulos (incluye externos), velocidad, aspecto y doble toque para saltar
+- Reproduccion de archivos descargados guardados como content://
+
+### Cambiado
+- Anime, peliculas, series, torrents y descargas se reproducen solo con LibVLC
+- Media3 queda unicamente para el sistema de descargas (DownloadManager, DASH/HLS, DRM offline)
+- La resolucion de URL de subtitulos pasa a SubtitleUrlResolver
+- Quitadas las dependencias media3-ui, session, cast, effect, nextlib, mediarouter y las librerias ASS de ExoPlayer
+
+### Corregido
+- Quitado el registro -vvv de LibVLC, que ralentizaba la reproduccion
+- Evitado el attachViews repetido al rotar, que podia lanzar una excepcion
+- Compilacion: estilo ExoMediaButton propio (antes venia de media3-ui) para los lectores de manga y novela
+- Compilacion: las expresiones when sobre MediaType ahora cubren MOVIE y SERIES
+
 ## [0.4.0] - 2026-11-25 (entrega 006) — Kuma en espanol: traduccion de la interfaz
 
 ### Añadido

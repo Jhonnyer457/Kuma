@@ -93,7 +93,7 @@ internal class ExtensionGithubApi {
 
     private fun updateStoreUrl(oldUrl: String, newUrl: String, mediaType: MediaType) {
         val prefName = when (mediaType) {
-            MediaType.ANIME -> PrefName.AnimeExtensionRepos
+            MediaType.ANIME, MediaType.MOVIE, MediaType.SERIES -> PrefName.AnimeExtensionRepos
             MediaType.MANGA -> PrefName.MangaExtensionRepos
             MediaType.NOVEL -> PrefName.NovelExtensionRepos
         }
@@ -127,7 +127,7 @@ internal class ExtensionGithubApi {
         }
 
         val defaultEndpoints = when (mediaType) {
-            MediaType.ANIME, MediaType.MANGA -> listOf(
+            MediaType.ANIME, MediaType.MOVIE, MediaType.SERIES, MediaType.MANGA -> listOf(
                 "$cleanBase/index.pb",
                 "$cleanBase/repo.json",
                 "$cleanBase/index.min.json",

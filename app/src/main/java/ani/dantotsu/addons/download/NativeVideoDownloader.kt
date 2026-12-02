@@ -605,7 +605,7 @@ class NativeVideoDownloader(private val context: Context) : DownloadAddonApiV2 {
         val subUrl = if (sub.first.startsWith("http://") || sub.first.startsWith("https://")) {
             sub.first
         } else {
-            ani.dantotsu.media.anime.player.PlayerSubtitleManager.resolveSubtitleUrl(sub.first, videoUrl)
+            ani.dantotsu.media.player.SubtitleUrlResolver.resolveSubtitleUrl(sub.first, videoUrl)
         }
         val req = Request.Builder().url(subUrl).headers(okHeaders).build()
         client.newCall(req).execute().use { res ->
@@ -685,7 +685,7 @@ class NativeVideoDownloader(private val context: Context) : DownloadAddonApiV2 {
             val subUrl = if (sub.first.startsWith("http://") || sub.first.startsWith("https://")) {
                 sub.first
             } else {
-                ani.dantotsu.media.anime.player.PlayerSubtitleManager.resolveSubtitleUrl(sub.first, videoUrl)
+                ani.dantotsu.media.player.SubtitleUrlResolver.resolveSubtitleUrl(sub.first, videoUrl)
             }
             command.append("${headersStr}-i \"$subUrl\" ")
         }

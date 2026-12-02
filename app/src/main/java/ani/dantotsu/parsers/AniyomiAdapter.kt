@@ -1017,7 +1017,7 @@ class VideoServerPassthrough(private val videoServer: VideoServer) : VideoExtrac
         videoUrl: String = "",
         headers: Map<String, String> = emptyMap()
     ): Subtitle {
-        val resolvedUrl = ani.dantotsu.media.anime.player.PlayerSubtitleManager.resolveSubtitleUrl(track.url, videoUrl)
+        val resolvedUrl = ani.dantotsu.media.player.SubtitleUrlResolver.resolveSubtitleUrl(track.url, videoUrl)
         var type = findSubtitleTypeFromUrl(resolvedUrl)
         if (type == SubtitleType.UNKNOWN) {
             val lower = resolvedUrl.lowercase(Locale.ROOT)

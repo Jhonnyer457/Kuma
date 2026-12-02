@@ -9,4 +9,12 @@
         <item name="android:background">?android:attr/colorBackground</item>
         <item name="android:textColor">?android:attr/textColorPrimary</item>
     </style>
+
+    <!-- Antes venía de media3-ui (eliminado en la entrega 7); lo usan los lectores de manga y novela -->
+    <style name="ExoMediaButton" parent="Widget.AppCompat.ImageButton">
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:scaleType">center</item>
+    </style>
+
+    <style name="ExoMediaButton.Pause" />
 </resources>

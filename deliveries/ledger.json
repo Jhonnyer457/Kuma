@@ -58,5 +58,15 @@
     "sha256": "748f44bceea8d9795539c62d799b77751e8677f4a37e58202a49d8ceecfd4c77",
     "fecha": "2026-11-25 23:20 UTC",
     "archivo": "deliveries/processed/entrega-006_v0.4.0_espanol.zip"
+  },
+  {
+    "entrega": 7,
+    "version": "0.5.0",
+    "tag": "v0.5.0",
+    "tipo": "incremental",
+    "titulo": "LibVLC como unico motor de video",
+    "sha256": "83efb4c2c1779fa861f9bbba34967ad4d92a7981ab7496fc989565dbc5c1d625",
+    "fecha": "2026-12-02 01:46 UTC",
+    "archivo": "deliveries/processed/entrega-007.zip"
   }
 ]

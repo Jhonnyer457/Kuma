@@ -1,9 +1,9 @@
 # Estado del proyecto
 
 <!-- AUTO:START -->
-- Última entrega: 006 — Kuma en espanol: traduccion de la interfaz
-- Última versión: 0.4.0 (`v0.4.0`)
-- Integrada: 2026-11-25 23:20 UTC
+- Última entrega: 007 — LibVLC como unico motor de video
+- Última versión: 0.5.0 (`v0.5.0`)
+- Integrada: 2026-12-02 01:46 UTC
 <!-- AUTO:END -->
 
 ## Terminado

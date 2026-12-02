@@ -158,7 +158,7 @@ class AddRepositoryBottomSheet : BottomSheetDialogFragment() {
         adapter.addAll(repositories.map { RepoItem(it, mediaType, ::onRepositoryRemoved) })
 
         binding.repositoryInput.hint = when (mediaType) {
-            MediaType.ANIME -> getString(R.string.anime_add_repository)
+            MediaType.ANIME, MediaType.MOVIE, MediaType.SERIES -> getString(R.string.anime_add_repository)
             MediaType.MANGA -> getString(R.string.manga_add_repository)
             MediaType.NOVEL -> getString(R.string.novel_add_repository)
         }
@@ -283,7 +283,7 @@ class AddRepositoryBottomSheet : BottomSheetDialogFragment() {
             } else input
 
             when (mediaType) {
-                MediaType.ANIME -> {
+                MediaType.ANIME, MediaType.MOVIE, MediaType.SERIES -> {
                     val anime =
                         PrefManager.getVal<Set<String>>(PrefName.AnimeExtensionRepos)
                             .plus(validLink)
@@ -320,7 +320,7 @@ class AddRepositoryBottomSheet : BottomSheetDialogFragment() {
 
         fun removeRepo(input: String, mediaType: MediaType) {
             when (mediaType) {
-                MediaType.ANIME -> {
+                MediaType.ANIME, MediaType.MOVIE, MediaType.SERIES -> {
                     val anime =
                         PrefManager.getVal<Set<String>>(PrefName.AnimeExtensionRepos)
                             .minus(input)

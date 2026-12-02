@@ -205,7 +205,7 @@ class ExtensionsActivity : AppCompatActivity() {
     private fun generateRepositoryButton(type: MediaType) {
         binding.openSettingsButton.setOnClickListener {
             val repos: Set<String> = when (type) {
-                MediaType.ANIME -> {
+                MediaType.ANIME, MediaType.MOVIE, MediaType.SERIES -> {
                     PrefManager.getVal(PrefName.AnimeExtensionRepos)
                 }
 

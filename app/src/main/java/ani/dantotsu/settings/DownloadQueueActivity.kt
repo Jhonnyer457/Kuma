@@ -197,7 +197,7 @@ class DownloadQueueActivity : AppCompatActivity() {
     private fun getDownloadedMediaCount(type: MediaType): Int {
         val downloadsManager = Injekt.get<DownloadsManager>()
         return when (type) {
-            MediaType.ANIME -> downloadsManager.animeDownloadedTypes.groupBy { it.titleName }.size
+            MediaType.ANIME, MediaType.MOVIE, MediaType.SERIES -> downloadsManager.animeDownloadedTypes.groupBy { it.titleName }.size
             MediaType.MANGA -> downloadsManager.mangaDownloadedTypes.groupBy { it.titleName }.size
             MediaType.NOVEL -> downloadsManager.novelDownloadedTypes.groupBy { it.titleName }.size
         }
@@ -205,12 +205,12 @@ class DownloadQueueActivity : AppCompatActivity() {
 
     private fun getActiveQueueTasks(type: MediaType): List<QueueItem> {
         val activeList = when (type) {
-            MediaType.ANIME -> AnimeServiceDataSingleton.currentTasks.toList().map { QueueItem.Anime(it, true) }
+            MediaType.ANIME, MediaType.MOVIE, MediaType.SERIES -> AnimeServiceDataSingleton.currentTasks.toList().map { QueueItem.Anime(it, true) }
             MediaType.MANGA -> MangaServiceDataSingleton.currentTasks.toList().map { QueueItem.Manga(it, true) }
             MediaType.NOVEL -> NovelServiceDataSingleton.currentTasks.toList().map { QueueItem.Novel(it, true) }
         }
         val queuedList = when (type) {
-            MediaType.ANIME -> AnimeServiceDataSingleton.downloadQueue.toList().map { QueueItem.Anime(it, false) }
+            MediaType.ANIME, MediaType.MOVIE, MediaType.SERIES -> AnimeServiceDataSingleton.downloadQueue.toList().map { QueueItem.Anime(it, false) }
             MediaType.MANGA -> MangaServiceDataSingleton.downloadQueue.toList().map { QueueItem.Manga(it, false) }
             MediaType.NOVEL -> NovelServiceDataSingleton.downloadQueue.toList().map { QueueItem.Novel(it, false) }
         }
@@ -245,7 +245,7 @@ class DownloadQueueActivity : AppCompatActivity() {
         // 2. Downloaded Media Items (CRUD & Insights)
         val downloadsManager = Injekt.get<DownloadsManager>()
         val downloadedTypes = when (type) {
-            MediaType.ANIME -> downloadsManager.animeDownloadedTypes
+            MediaType.ANIME, MediaType.MOVIE, MediaType.SERIES -> downloadsManager.animeDownloadedTypes
             MediaType.MANGA -> downloadsManager.mangaDownloadedTypes
             MediaType.NOVEL -> downloadsManager.novelDownloadedTypes
         }
@@ -276,7 +276,7 @@ class DownloadQueueActivity : AppCompatActivity() {
         lifecycleScope.launch(Dispatchers.IO) {
             val downloadsManager = Injekt.get<DownloadsManager>()
             val downloadedTypes = when (type) {
-                MediaType.ANIME -> downloadsManager.animeDownloadedTypes
+                MediaType.ANIME, MediaType.MOVIE, MediaType.SERIES -> downloadsManager.animeDownloadedTypes
                 MediaType.MANGA -> downloadsManager.mangaDownloadedTypes
                 MediaType.NOVEL -> downloadsManager.novelDownloadedTypes
             }

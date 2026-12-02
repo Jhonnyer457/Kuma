@@ -177,12 +177,11 @@ dependencies {
     // ffmpeg-kit for NativeVideoDownloader
     implementation(libs.ffmpeg.kit)
 
-    // Media3 & decoders
-    implementation(libs.bundles.media3)
-    // Motor único de video: LibVLC (reemplaza ExoPlayer en reproducción)
+    // Motor único de video (anime, películas y series): LibVLC
     implementation("org.videolan.android:libvlc-all:3.6.0")
-    implementation(libs.bundles.subtitles)
-    implementation(libs.mediarouter)
+    // Media3: únicamente para el sistema de DESCARGAS (DownloadManager, DASH/HLS y DRM offline).
+    // No se usa para reproducir: toda la reproducción pasa por LibVLC.
+    implementation(libs.bundles.media3)
     // HTTP/3 (QUIC) — media3-datasource-cronet:1.11.1 API surface:
     // Tier 1 (GMS devices): CronetDataSource via Play Services CronetProvider — HTTP/3 + HTTP/2.
     // Tier 2 (fallback / F-Droid): OkHttp — HTTP/2. CronetProvider absent → caught → falls through.

@@ -69,7 +69,7 @@ abstract class Installer(private val service: Service) {
     open fun processEntry(entry: Entry) {
         if (entry.type is MediaType) {
             when (entry.type) {
-                MediaType.ANIME -> animeExtensionManager.setInstalling(entry.downloadId)
+                MediaType.ANIME, MediaType.MOVIE, MediaType.SERIES -> animeExtensionManager.setInstalling(entry.downloadId)
                 MediaType.MANGA -> mangaExtensionManager.setInstalling(entry.downloadId)
                 MediaType.NOVEL -> novelExtensionManager.setInstalling(entry.downloadId)
             }
@@ -103,7 +103,7 @@ abstract class Installer(private val service: Service) {
         if (completedEntry != null) {
             if (completedEntry.type is MediaType) {
                 when (completedEntry.type) {
-                    MediaType.ANIME -> animeExtensionManager.updateInstallStep(
+                    MediaType.ANIME, MediaType.MOVIE, MediaType.SERIES -> animeExtensionManager.updateInstallStep(
                         completedEntry.downloadId,
                         resultStep
                     )
@@ -162,7 +162,7 @@ abstract class Installer(private val service: Service) {
 
             if (it.type is MediaType) {
                 when (it.type) {
-                    MediaType.ANIME -> animeExtensionManager.updateInstallStep(
+                    MediaType.ANIME, MediaType.MOVIE, MediaType.SERIES -> animeExtensionManager.updateInstallStep(
                         it.downloadId,
                         InstallStep.Error
                     )
@@ -210,7 +210,7 @@ abstract class Installer(private val service: Service) {
             }
             if (toCancel.type is MediaType) {
                 when (toCancel.type) {
-                    MediaType.ANIME -> animeExtensionManager.updateInstallStep(
+                    MediaType.ANIME, MediaType.MOVIE, MediaType.SERIES -> animeExtensionManager.updateInstallStep(
                         downloadId,
                         InstallStep.Idle
                     )
