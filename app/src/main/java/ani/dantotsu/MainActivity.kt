@@ -41,6 +41,7 @@ import ani.dantotsu.databinding.ActivityMainBinding
 import ani.dantotsu.databinding.DialogUserAgentBinding
 import ani.dantotsu.databinding.SplashScreenBinding
 import ani.dantotsu.home.AnimeFragment
+import ani.dantotsu.home.TmdbCatalogFragment
 import ani.dantotsu.home.HomeFragment
 import ani.dantotsu.home.LoginFragment
 import ani.dantotsu.home.MangaFragment
@@ -263,17 +264,25 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun determineInitialTab(fragment: String?): Int {
+        // Orden: 0 Anime | 1 Películas | 2 Inicio | 3 Series | 4 Manga
         return if (intent.getBooleanExtra("goToHome", false)) {
-            1
+            2
         } else if (fragment != null) {
             when (fragment) {
                 AnimeFragment::class.java.name -> 0
-                HomeFragment::class.java.name -> 1
-                MangaFragment::class.java.name -> 2
-                else -> 1
+                TmdbCatalogFragment::class.java.name -> 1
+                HomeFragment::class.java.name -> 2
+                MangaFragment::class.java.name -> 4
+                else -> 2
             }
         } else {
-            PrefManager.getVal(PrefName.DefaultStartUpTab)
+            // Preferencias antiguas 0/1/2 → 0/2/4
+            when (val t = PrefManager.getVal<Int>(PrefName.DefaultStartUpTab)) {
+                0 -> 0
+                1 -> 2
+                2 -> 4
+                else -> t.coerceIn(0, 4)
+            }
         }
     }
 
@@ -635,19 +644,21 @@ class MainActivity : AppCompatActivity() {
     private class ViewPagerAdapter(fragmentManager: FragmentManager, lifecycle: Lifecycle) :
         FragmentStateAdapter(fragmentManager, lifecycle) {
 
-        override fun getItemCount(): Int = 3
+        override fun getItemCount(): Int = 5
 
         override fun createFragment(position: Int): Fragment {
             val rescueMode = PrefManager.getVal<Boolean>(PrefName.RescueMode)
             when (position) {
                 0 -> return AnimeFragment()
-                1 -> return if (rescueMode) {
+                1 -> return TmdbCatalogFragment.movies()
+                2 -> return if (rescueMode) {
                     val hasMalLogin = PrefManager.getVal(PrefName.MALUserName, null as String?).let { !it.isNullOrBlank() }
                     if (hasMalLogin) HomeFragment() else LoginFragment()
                 } else {
                     if (Anilist.token != null) HomeFragment() else LoginFragment()
                 }
-                2 -> return MangaFragment()
+                3 -> return TmdbCatalogFragment.series()
+                4 -> return MangaFragment()
             }
             return LoginFragment()
         }
@@ -657,9 +668,9 @@ class MainActivity : AppCompatActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         if (intent.getBooleanExtra("goToHome", false)) {
-            selectedOption = 1
-            binding.includedNavbar.navbar.selectTabAt(1)
-            binding.viewpager.setCurrentItem(1, false)
+            selectedOption = 2
+            binding.includedNavbar.navbar.selectTabAt(2)
+            binding.viewpager.setCurrentItem(2, false)
         }
         if (Intent.ACTION_VIEW == intent.action) {
             handleViewIntent(intent)

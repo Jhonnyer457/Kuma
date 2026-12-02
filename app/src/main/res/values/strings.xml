@@ -1484,4 +1484,23 @@ Non quae tempore quo provident laudantium qui illo dolor vel quia dolor et exerc
     <string name="stremio_addon_duplicate">That addon is already added</string>
     <string name="stremio_addon_invalid_manifest">The link did not return a valid Stremio manifest</string>
     <string name="stremio_addon_unreachable">Could not reach the addon (%1$s)</string>
+
+    <string name="movies">Movies</string>
+    <string name="series">Series</string>
+    <string name="tmdb_trending">Trending</string>
+    <string name="tmdb_popular">Popular</string>
+    <string name="tmdb_top_rated">Top rated</string>
+    <string name="tmdb_now_playing">Now playing</string>
+    <string name="tmdb_on_the_air">On the air</string>
+    <string name="tmdb_empty">Nothing to show</string>
+    <string name="tmdb_load_error">Could not load catalog: %1$s</string>
+    <string name="tmdb_load_error_short">Could not load from TMDB</string>
+    <string name="tmdb_no_overview">No overview available.</string>
+    <string name="tmdb_seasons">%1$d seasons</string>
+    <string name="tmdb_streams">Streams</string>
+    <string name="tmdb_no_addons">Add Stremio/Nuvio addons in Settings → Extensions to find streams.</string>
+    <string name="tmdb_no_streams">No streams found from your addons.</string>
+    <string name="tmdb_open_stream_error">Could not open stream: %1$s</string>
+    <string name="tmdb_not_configured_catalog">Configure your TMDB API key in Settings → Accounts</string>
+
 </resources>

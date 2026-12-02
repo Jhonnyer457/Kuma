@@ -1304,4 +1304,23 @@
     <string name="stremio_addon_duplicate">Ese addon ya está añadido</string>
     <string name="stremio_addon_invalid_manifest">El enlace no devolvió un manifiesto de Stremio válido</string>
     <string name="stremio_addon_unreachable">No se pudo conectar con el addon (%1$s)</string>
+
+    <string name="movies">Películas</string>
+    <string name="series">Series</string>
+    <string name="tmdb_trending">Tendencias</string>
+    <string name="tmdb_popular">Populares</string>
+    <string name="tmdb_top_rated">Mejor valoradas</string>
+    <string name="tmdb_now_playing">En cartelera</string>
+    <string name="tmdb_on_the_air">En emisión</string>
+    <string name="tmdb_empty">No hay nada que mostrar</string>
+    <string name="tmdb_load_error">No se pudo cargar el catálogo: %1$s</string>
+    <string name="tmdb_load_error_short">No se pudo cargar desde TMDB</string>
+    <string name="tmdb_no_overview">Sin sinopsis.</string>
+    <string name="tmdb_seasons">%1$d temporadas</string>
+    <string name="tmdb_streams">Streams</string>
+    <string name="tmdb_no_addons">Añade addons de Stremio/Nuvio en Ajustes → Extensiones para buscar streams.</string>
+    <string name="tmdb_no_streams">No se encontraron streams en tus addons.</string>
+    <string name="tmdb_open_stream_error">No se pudo abrir el stream: %1$s</string>
+    <string name="tmdb_not_configured_catalog">Configura la clave de TMDB en Ajustes → Cuentas</string>
+
 </resources>
